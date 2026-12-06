@@ -1,0 +1,9 @@
+timezone: Asia/Riyadh
+default_daily_requests: 50
+by_role:
+  manager: 10
+  it_support: 20
+exempt_employee_ids: []
+count_confirmations: false
+message_when_exceeded: >
+  You've used all {limit} requests for today. Your quota resets at midnight.

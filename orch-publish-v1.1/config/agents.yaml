@@ -1,0 +1,112 @@
+agents:
+- name: knowledge
+  display_name: Knowledge
+  enabled: true
+  description: >
+    Answer questions from company documents across all categories (RAGER / AllApIS RAG).
+  use_when:
+  - policy
+  - policies
+  - procedure
+  - document
+  - documents
+  - handbook
+  - guideline
+  - RAG
+  - definition
+  - philosophy
+  - تعريف
+  - وثيقة
+  - مستند
+  - سياسة
+  - ما هو
+  - ما هي
+  - ما تعريف
+  - التصور
+  - التصديق
+  do_not_use_when:
+  - create ticket
+  - raise ticket
+  - laptop broken
+  examples:
+  - What is the remote work policy?
+  - Find the document about expense reimbursement
+  - ما هي سياسة العمل عن بعد؟
+  - ما تعريف التصور؟
+  - الفرق بين التصور والتصديق مع الامثلة
+  endpoint: http://localhost:5080/v1/exposures/knowledge-api/ask
+  auth: api_key
+  api_key: rgr_2a99104af775af78ecd8d5ea6e2aa4fa67abaf96865a7538
+  writes: false
+  timeout_s: 90
+  retries: 0
+  allowed_roles:
+  - '*'
+  max_calls_per_request: 2
+  status_message: Calling Knowledge…
+  extra_parameters:
+    api_key_header: Authorization
+    authorization_scheme: Bearer
+    # RAGER ask body: question (+ optional category, sessionId). Omit category → search all.
+    request_style: knowledge_api
+
+- name: tickets
+  display_name: Tickets
+  enabled: true
+  description: Create, check and update IT and support tickets / service requests.
+  use_when:
+  - ticket
+  - tickets
+  - laptop
+  - network
+  - service request
+  - IT support
+  do_not_use_when:
+  - policy document
+  - handbook
+  - RAG
+  examples:
+  - I need to raise a ticket
+  - My laptop is freezing
+  - Open an IT support ticket
+  endpoint: http://localhost:5135/api/v1/agent/chat
+  auth: api_key
+  api_key: thai_live_8ce689d370ce26e4917679e1cf4fc6ae547c6264c851165ff0a4a6e47ea707c5
+  writes: false
+  # Keep under orchestrator request_timeout_s so the UI never spins for 10 minutes.
+  timeout_s: 90
+  retries: 0
+  allowed_roles:
+  - '*'
+  max_calls_per_request: 2
+  status_message: Calling Tickets…
+  extra_parameters:
+    api_key_header: X-Api-Key
+    request_style: thiqah_chat
+- name: hr
+  display_name: HR Agent
+  enabled: false
+  description: >
+    Leave requests, leave balances, salary certificates and employee letters. Submitting a request changes data.
+  use_when:
+  - leave
+  - balance
+  - salary certificate
+  - employee letter
+  do_not_use_when:
+  - IT problems
+  - general policy questions
+  examples:
+  - عايز أعرف رصيد إجازاتي
+  - I need a salary certificate
+  endpoint: http://hr-agent.internal/agent
+  auth: forward_user_token
+  writes: true
+  timeout_s: 45
+  retries: 0
+  allowed_roles:
+  - employee
+  - manager
+  max_calls_per_request: 2
+  status_message: Checking HR records…
+  extra_parameters: {}

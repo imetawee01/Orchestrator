@@ -1,0 +1,45 @@
+agents:
+  - name: knowledge
+    display_name: Knowledge Agent
+    enabled: true
+    description: >
+      Answers questions about company policies, procedures, entitlements and official
+      documents (HR, IT, Finance). Returns an answer with source document titles. Read-only.
+    use_when:
+      - "what is the policy on ..."
+      - "how do I ..."
+    do_not_use_when:
+      - creating, checking or changing tickets
+    examples:
+      - "What is the remote work policy?"
+      - "كم يوم إجازة مرضية مسموح لي؟"
+    endpoint: http://mock-agents:8080/knowledge/agent
+    auth: none
+    writes: false
+    timeout_s: 30
+    retries: 1
+    allowed_roles: ["*"]
+    max_calls_per_request: 2
+    status_message: "Checking company documents…"
+
+  - name: tickets
+    display_name: Ticketing Agent
+    enabled: true
+    description: >
+      Creates, checks and updates the signed-in employee's IT and support tickets.
+    use_when:
+      - "the employee reports a problem"
+      - "asks about a ticket's status"
+    do_not_use_when:
+      - "policy questions"
+    examples:
+      - "My laptop won't turn on"
+      - "What's the status of my last ticket?"
+    endpoint: http://mock-agents:8080/tickets/agent
+    auth: none
+    writes: true
+    timeout_s: 45
+    retries: 0
+    allowed_roles: ["*"]
+    max_calls_per_request: 2
+    status_message: "Working with your tickets…"

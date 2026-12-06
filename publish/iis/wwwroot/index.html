@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Assistant · THIQAH</title>
+  <link rel="stylesheet" href="/app.css?v=20261203b" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <div id="loginGate" class="login-gate" hidden>
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="brand-row login-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </span>
+        <div>
+          <p class="brand">Employee <span class="accent">Assistant</span></p>
+          <p class="tagline">Sign in to continue</p>
+        </div>
+      </div>
+      <label class="field">
+        <span>Username</span>
+        <input id="loginUsername" name="username" type="text" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="loginError" class="login-error" hidden></p>
+      <button type="submit" class="btn primary" id="loginSubmit">Sign in</button>
+    </form>
+  </div>
+
+  <div class="shell" id="appShell" hidden>
+    <header class="top">
+      <div class="brand-block">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+          <p class="brand">Employee <span class="accent">Assistant</span></p>
+        </div>
+        <p class="tagline">THIQAH orchestrator console</p>
+      </div>
+      <div class="session-actions">
+        <div class="session" id="sessionStatus">Connecting…</div>
+        <button type="button" class="btn secondary" id="logoutBtn" hidden>Log out</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab is-active" data-tab="chat" role="tab" aria-selected="true">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+        </span>
+        Chat
+      </button>
+      <button type="button" class="tab" data-tab="model" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+        </span>
+        Model
+      </button>
+      <button type="button" class="tab" data-tab="agents" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        Agents
+      </button>
+      <button type="button" class="tab" data-tab="quotas" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </span>
+        Quotas
+      </button>
+      <button type="button" class="tab" data-tab="prompt" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+        </span>
+        Prompt
+      </button>
+      <button type="button" class="tab" data-tab="logs" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        </span>
+        Logs
+      </button>
+      <button type="button" class="tab" data-tab="api" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        API
+      </button>
+    </nav>
+
+    <main>
+      <section id="panel-chat" class="panel is-active" role="tabpanel">
+        <div class="chat-layout">
+          <div id="transcript" class="transcript" aria-live="polite"></div>
+          <form id="chatForm" class="composer">
+            <textarea id="chatInput" rows="2" placeholder="Ask about policy, tickets, or anything in scope…" required></textarea>
+            <div class="composer-actions">
+              <button type="button" class="btn secondary" id="stopBtn" hidden>Stop</button>
+              <button type="submit" class="btn primary" id="sendBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+                Send
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="panel-model" class="panel" role="tabpanel" hidden>
+        <form id="modelForm" class="stack-form">
+          <p class="section-label">Routing</p>
+          <h2>Router model</h2>
+          <p class="hint">OpenAI-compatible endpoint used for routing (vLLM / Azure / etc.).</p>
+          <label>Model key (routing.model)
+            <input id="routingModelKey" required />
+          </label>
+          <label>Base URL
+            <input id="modelBaseUrl" type="url" required placeholder="http://localhost:11434/v1" />
+          </label>
+          <div class="field-row">
+            <label class="grow">Installed model
+              <select id="modelName" required>
+                <option value="">Loading models…</option>
+              </select>
+            </label>
+            <button type="button" class="btn secondary" id="refreshModelsBtn" style="align-self:end">Refresh list</button>
+          </div>
+          <p class="hint" id="modelListHint">Models are loaded from the Base URL (<code>/v1/models</code> or Ollama tags).</p>
+          <label>API key
+            <input id="modelApiKey" type="password" autocomplete="off" placeholder="Leave blank to keep the current key" />
+          </label>
+          <p class="hint" id="modelApiKeyHint"></p>
+          <div class="field-row">
+            <label>Temperature <input id="modelTemperature" type="number" min="0" max="2" step="0.1" value="0" /></label>
+            <label>Max tokens <input id="modelMaxTokens" type="number" min="1" value="800" /></label>
+            <label>Timeout (s) <input id="modelTimeout" type="number" min="1" max="600" value="60" /></label>
+          </div>
+          <button type="submit" class="btn primary">Save model</button>
+        </form>
+      </section>
+
+      <section id="panel-agents" class="panel" role="tabpanel" hidden>
+        <div class="agents-layout">
+          <aside class="agent-list-pane">
+            <div class="pane-head">
+              <h2>Agents</h2>
+              <button type="button" class="btn ghost" id="newAgentBtn">New</button>
+            </div>
+            <ul id="agentList" class="agent-list"></ul>
+            <button type="button" class="btn secondary full" id="reloadConfigBtn">Reload config</button>
+          </aside>
+          <div class="agent-editor-pane">
+            <div class="curl-import">
+              <p class="section-label">Import</p>
+              <h3>Import from curl</h3>
+              <p class="hint">Paste a working agent <code>curl</code>. We’ll fill endpoint + auth (Bearer / API key). The orchestrator still sends its own request body.</p>
+              <textarea id="curlPaste" rows="5" placeholder="curl -X POST 'https://host/agent' -H 'Authorization: Bearer …' -H 'Content-Type: application/json' -d '{…}'"></textarea>
+              <div class="form-actions">
+                <button type="button" class="btn secondary" id="parseCurlBtn">Fill form</button>
+                <button type="button" class="btn primary" id="saveCurlBtn">Import &amp; save</button>
+              </div>
+              <pre id="curlNotes" class="out" hidden></pre>
+            </div>
+            <form id="agentForm" class="agent-form">
+              <div class="field-row">
+                <label>Name <input name="name" id="agentName" required pattern="[a-z0-9_]+" /></label>
+                <label>Display name <input name="displayName" id="agentDisplayName" required /></label>
+              </div>
+              <label class="check tight"><input type="checkbox" id="agentEnabled" checked /> Enabled</label>
+              <label>Description
+                <textarea id="agentDescription" rows="3" required></textarea>
+              </label>
+              <label>Endpoint
+                <input id="agentEndpoint" type="url" required placeholder="http://host/agent" />
+              </label>
+              <div class="field-row">
+                <label>Auth
+                  <select id="agentAuth">
+                    <option value="none">none</option>
+                    <option value="forward_user_token">forward_user_token</option>
+                    <option value="api_key">api_key</option>
+                  </select>
+                </label>
+                <label>API key
+                  <input id="agentApiKey" type="password" autocomplete="off" placeholder="Leave blank to keep current" />
+                </label>
+              </div>
+              <div class="field-row">
+                <label>Timeout (s) <input id="agentTimeout" type="number" min="1" max="600" value="30" /></label>
+                <label>Retries <input id="agentRetries" type="number" min="0" max="10" value="0" /></label>
+              </div>
+              <div class="field-row">
+                <label class="check tight"><input type="checkbox" id="agentWrites" /> Writes (needs confirmation)</label>
+                <label>Max calls / request <input id="agentMaxCalls" type="number" min="1" max="20" value="2" /></label>
+              </div>
+              <label>Allowed roles (comma-separated, * = all)
+                <input id="agentRoles" value="*" />
+              </label>
+              <label>Examples (one per line)
+                <textarea id="agentExamples" rows="3"></textarea>
+              </label>
+              <label>Status message
+                <input id="agentStatusMessage" />
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Save agent</button>
+                <button type="button" class="btn secondary" id="testAgentBtn">Test</button>
+                <button type="button" class="btn danger" id="deleteAgentBtn">Delete</button>
+              </div>
+              <pre id="agentTestOut" class="out" hidden></pre>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-quotas" class="panel" role="tabpanel" hidden>
+        <form id="quotasForm" class="stack-form">
+          <p class="section-label">Limits</p>
+          <h2>Daily quotas</h2>
+          <div class="field-row">
+            <label>Timezone <input id="quotaTimezone" required /></label>
+            <label>Default daily requests <input id="quotaDefault" type="number" min="1" required /></label>
+          </div>
+          <label class="check tight"><input type="checkbox" id="quotaCountConfirmations" /> Count confirmations against quota</label>
+          <label>By role (JSON object)
+            <textarea id="quotaByRole" rows="4" spellcheck="false"></textarea>
+          </label>
+          <label>Message when exceeded
+            <textarea id="quotaMessage" rows="2"></textarea>
+          </label>
+          <button type="submit" class="btn primary">Save quotas</button>
+        </form>
+      </section>
+
+      <section id="panel-prompt" class="panel" role="tabpanel" hidden>
+        <form id="promptForm" class="stack-form">
+          <p class="section-label">System</p>
+          <h2>System prompt</h2>
+          <p class="hint">Placeholders: <code>{{assistant_name}}</code>, <code>{{today}}</code>, <code>{{employee_display_name}}</code>, <code>{{remaining_quota}}</code>, …</p>
+          <textarea id="promptBody" rows="18" spellcheck="false"></textarea>
+          <button type="submit" class="btn primary">Save prompt</button>
+        </form>
+      </section>
+
+      <section id="panel-logs" class="panel" role="tabpanel" hidden>
+        <div class="stack-form logs-panel">
+          <div class="pane-head">
+            <div>
+              <p class="section-label">Debug</p>
+              <h2>Turn logs</h2>
+            </div>
+            <button type="button" class="btn secondary" id="clearLogsBtn">Clear</button>
+          </div>
+          <p class="hint">Each chat turn shows whether the reply came from an <strong>agent</strong> or the orchestrator (no freestyle router answers).</p>
+          <div id="turnLogs" class="turn-logs"></div>
+        </div>
+      </section>
+
+      <section id="panel-api" class="panel" role="tabpanel" hidden>
+        <div class="stack-form api-panel">
+          <p class="section-label">Integrations</p>
+          <h2>Third-party API</h2>
+          <p class="hint">
+            Third parties call every feature with
+            <code>Authorization: Bearer &lt;api_key&gt;</code>
+            and
+            <code>X-User-Email: user@company.com</code>
+            on each request. The email is the requester identity.
+          </p>
+
+          <div class="api-section">
+            <div class="pane-head">
+              <h3>API keys</h3>
+            </div>
+            <form id="apiKeyForm" class="field-row api-key-form">
+              <label class="grow">Name
+                <input id="apiKeyName" required placeholder="Partner integration" />
+              </label>
+              <button type="submit" class="btn primary" style="align-self:end">Generate token</button>
+            </form>
+            <div id="apiKeySecretBox" class="api-secret" hidden>
+              <p class="hint"><strong>Copy now</strong> — this secret is shown only once.</p>
+              <pre id="apiKeySecret" class="out"></pre>
+              <button type="button" class="btn secondary" id="copyApiKeyBtn">Copy token</button>
+            </div>
+            <div id="apiKeyList" class="api-key-list"></div>
+          </div>
+
+          <div class="api-section">
+            <div class="pane-head">
+              <h3>Curl catalog</h3>
+              <input id="apiDocsFilter" type="search" placeholder="Filter actions…" />
+            </div>
+            <p class="hint">Share these curls with integrators. Placeholders: <code>{{BASE_URL}}</code>, <code>{{API_KEY}}</code>, <code>{{USER_EMAIL}}</code>.</p>
+            <div id="apiDocsList" class="api-docs-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+  </div>
+  <script src="/app.js?v=20261203b" type="module"></script>
+</body>
+</html>

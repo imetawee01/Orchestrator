@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Orchestrator API — Developer Guide</title>
+<style>
+@font-face { font-family: Manrope; font-weight: 400; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/manrope-400.woff2'); }
+@font-face { font-family: Manrope; font-weight: 500; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/manrope-500.woff2'); }
+@font-face { font-family: Manrope; font-weight: 600; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/manrope-600.woff2'); }
+@font-face { font-family: Manrope; font-weight: 700; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/manrope-700.woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 500; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/spacegrotesk-500.woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/spacegrotesk-600.woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; src: url('file:///Users/thiqah/Orchestrator/src/Orchestrator.Api/wwwroot/fonts/spacegrotesk-700.woff2'); }
+
+:root {
+  --navy: #0c2b6a; --navy-deep: #0b2558; --navy-mid: #143a82; --navy-card: #1c4189;
+  --teal: #41d3b3; --teal-soft: #e3f8f3; --blue: #3e9cf8; --ink: #172036; --muted: #5b6785;
+  --line: #dfe5f0; --bg-soft: #f4f7fc;
+  --mono: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@page { size: A4; margin: 20mm 16mm 18mm 16mm; }
+@page en {
+  @top-left { content: "Orchestrator API · Developer Guide"; font: 600 8pt 'Helvetica Neue', Arial; color: #8a96b3; }
+  @top-right { content: "THIQAH"; font: 700 8pt 'Helvetica Neue', Arial; color: #41d3b3; letter-spacing: 2pt; }
+  @bottom-right { content: "Page " counter(page); font: 500 8pt 'Helvetica Neue', Arial; color: #8a96b3; }
+  @bottom-left { content: "Employee Assistant · v1.0"; font: 500 8pt 'Helvetica Neue', Arial; color: #b3bdd3; }
+}
+@page ar {
+  @top-right { content: "واجهة برمجة تطبيقات المنسّق · دليل المطورين"; font: 600 8pt 'SF Arabic', 'Geeza Pro'; color: #8a96b3; }
+  @top-left { content: "THIQAH"; font: 700 8pt 'Helvetica Neue', Arial; color: #41d3b3; letter-spacing: 2pt; }
+  @bottom-left { content: "صفحة " counter(page); font: 500 8pt 'SF Arabic', 'Geeza Pro'; color: #8a96b3; }
+  @bottom-right { content: "Employee Assistant · v1.0"; font: 500 8pt 'Helvetica Neue', Arial; color: #b3bdd3; }
+}
+@page cover { margin: 0; }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Manrope, sans-serif; font-size: 9.6pt; line-height: 1.6; color: var(--ink); }
+
+.ed-en .doc { page: en; }
+.ed-ar .doc { page: ar; }
+.ed-ar { font-family: 'SF Arabic', 'Geeza Pro', Tahoma, sans-serif; font-size: 10.2pt; line-height: 1.85; }
+.ed-ar h1, .ed-ar h2, .ed-ar h3, .ed-ar h4, .ed-ar .kicker, .ed-ar b { font-family: 'SF Arabic', 'Geeza Pro', sans-serif; }
+.edition + .edition .cover { break-before: page; }
+
+/* Cover */
+.cover { page: cover; position: relative; height: 297mm; width: 210mm; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 80% at 85% 10%, #1c4189 0%, rgba(28,65,137,0) 60%),
+              linear-gradient(160deg, #0c2b6a 0%, #0b2558 55%, #081c45 100%);
+  padding: 22mm 20mm; display: flex; flex-direction: column; break-after: page; }
+.cover-grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 14mm 14mm; }
+.cover::after { content: ""; position: absolute; width: 150mm; height: 150mm; border-radius: 50%;
+  right: -55mm; bottom: -45mm; border: 22mm solid rgba(65,211,179,.12); }
+.ed-ar .cover::after { right: auto; left: -55mm; }
+.cover > * { position: relative; z-index: 1; }
+.cover-top { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 4mm; }
+.mark { width: 13mm; height: 13mm; }
+.brand-name { font: 700 15pt 'Space Grotesk'; letter-spacing: -.2pt; }
+.brand-name span { color: var(--teal); }
+.brand-tag { font: 600 7pt Manrope; letter-spacing: 1.6pt; text-transform: uppercase; color: #9fb3dc; }
+.cover-lang { font-size: 9pt; font-weight: 600; padding: 1.5mm 4mm; border: 1px solid rgba(255,255,255,.3); border-radius: 20mm; }
+.cover-body { margin-top: auto; margin-bottom: auto; }
+.kicker { font: 600 10pt Manrope; color: var(--teal); letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 5mm; }
+.ed-ar .kicker { letter-spacing: 0; font-size: 13pt; }
+.cover h1 { font: 700 40pt/1.1 'Space Grotesk'; margin: 0 0 6mm; letter-spacing: -1pt; }
+.ed-ar .cover h1 { font-size: 34pt; line-height: 1.35; letter-spacing: 0; font-weight: 700; }
+.cover-sub { font-size: 14pt; color: #c6d3ee; margin: 0 0 10mm; max-width: 140mm; }
+.cover-chips span { display: inline-block; margin-right: 2.5mm; padding: 1.4mm 4mm; border-radius: 2mm;
+  background: rgba(65,211,179,.14); color: var(--teal); font: 600 8.5pt var(--mono); }
+.ed-ar .cover-chips { text-align: right; }
+.ed-ar .cover-chips span { margin: 0 0 0 2.5mm; }
+.cover-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1px solid rgba(255,255,255,.18); padding-top: 7mm; }
+.cover-meta span { display: block; font-size: 8pt; color: #9fb3dc; text-transform: uppercase; letter-spacing: 1pt; }
+.ed-ar .cover-meta span { text-transform: none; letter-spacing: 0; font-size: 9pt; }
+.cover-meta b { font-size: 11pt; font-weight: 600; }
+
+/* TOC */
+.toc { break-after: page; padding-top: 6mm; }
+.toc-title { font: 700 24pt 'Space Grotesk'; color: var(--navy); margin: 0 0 8mm; padding-bottom: 4mm; border-bottom: 3px solid var(--teal); }
+.ed-ar .toc-title { font-family: 'SF Arabic', 'Geeza Pro'; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: center; gap: 5mm; padding: 4.2mm 0; border-bottom: 1px solid var(--line); }
+.tn { flex: none; width: 10mm; height: 10mm; border-radius: 50%; background: var(--navy); color: #fff;
+  display: grid; place-items: center; font: 700 11pt 'Space Grotesk'; }
+.toc b { display: block; font-size: 12pt; color: var(--navy); }
+.toc small { color: var(--muted); font-size: 9pt; }
+
+/* Headings */
+h2.sec { font: 700 20pt 'Space Grotesk'; color: var(--navy); margin: 0 0 6mm; padding-bottom: 3.5mm;
+  border-bottom: 3px solid var(--teal); display: flex; align-items: center; gap: 4mm; }
+h2.break { break-before: page; }
+.ed-ar h2.sec { font-size: 19pt; }
+.num { flex: none; width: 10mm; height: 10mm; border-radius: 2.5mm; background: var(--navy); color: var(--teal);
+  display: grid; place-items: center; font: 700 13pt 'Space Grotesk'; }
+h3.sub { font-size: 12.5pt; color: var(--navy-mid); margin: 7mm 0 3mm; break-after: avoid; }
+h3.sub::before { content: ""; display: inline-block; width: 1.6mm; height: 4mm; background: var(--teal);
+  border-radius: 1mm; margin-inline-end: 2.5mm; vertical-align: -0.5mm; }
+.break-before { break-before: page; }
+h4 { font-size: 9pt; text-transform: uppercase; letter-spacing: 1pt; color: var(--muted); margin: 5mm 0 2mm; break-after: avoid; }
+.ed-ar h4 { text-transform: none; letter-spacing: 0; font-size: 10.5pt; color: var(--navy-mid); }
+p { margin: 0 0 3mm; }
+.lead { font-size: 10.6pt; color: #33405e; }
+.ed-ar .lead { font-size: 11pt; }
+b { font-weight: 700; }
+
+/* Inline code */
+code { font-family: var(--mono); font-size: .86em; background: #eef2fa; color: var(--navy-mid);
+  padding: .2mm 1.2mm; border-radius: 1mm; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* Code blocks */
+.code { background: #0b1d42; border-radius: 2.5mm; margin: 2mm 0 4mm; overflow: hidden; break-inside: avoid; text-align: left; }
+.code.long { break-inside: auto; }
+.code-title { break-after: avoid; display: flex; justify-content: space-between; padding: 1.8mm 4mm; background: #102a5c;
+  font: 600 7.8pt Manrope; color: #9fb3dc; border-bottom: 1px solid rgba(255,255,255,.06); }
+.code-title em { font-style: normal; color: var(--teal); text-transform: uppercase; letter-spacing: 1pt; }
+.code pre { margin: 0; padding: 3.2mm 4mm; font: 7.9pt/1.55 var(--mono); color: #e3ebff; white-space: pre-wrap; word-break: break-word; }
+.ed-ar .code-title span { font-family: 'SF Arabic', Manrope; }
+
+/* Tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 4mm; font-size: 8.8pt;
+  border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
+.ed-ar table { font-size: 9.6pt; line-height: 1.55; }
+thead th { background: var(--navy); color: #fff; font-weight: 600; text-align: start; padding: 2.2mm 3mm; font-size: 8.4pt; }
+.ed-ar thead th { font-size: 9.4pt; }
+tbody td { padding: 2.2mm 3mm; border-top: 1px solid var(--line); vertical-align: top; text-align: start; }
+tbody tr:nth-child(even) td { background: var(--bg-soft); }
+tr { break-inside: avoid; }
+table.conv td:first-child { width: 28%; color: var(--navy); }
+table.fields td:first-child { width: 24%; }
+table.status td:first-child { width: 16%; }
+table.admin td:first-child { width: 14%; }
+table.admin td:nth-child(2) { width: 42%; }
+.type { font: 7.8pt var(--mono); color: var(--muted); white-space: nowrap; unicode-bidi: isolate; }
+.req { font-size: 7.8pt; font-weight: 700; padding: .4mm 2mm; border-radius: 3mm; }
+.req.yes { background: #fde8e8; color: #b42318; } .req.no { background: #eef2fa; color: var(--muted); }
+
+/* Method & status badges */
+.m { display: inline-block; min-width: 14mm; text-align: center; font: 700 7.6pt var(--mono); color: #fff;
+  padding: .7mm 2mm; border-radius: 1.2mm; letter-spacing: .4pt; }
+.m-get { background: #3e9cf8; } .m-post { background: #1fb592; } .m-put { background: #e59a1a; } .m-delete { background: #e0464e; }
+.st { font: 700 8.2pt var(--mono); padding: .4mm 2mm; border-radius: 1mm; unicode-bidi: isolate; direction: ltr; display: inline-block; }
+.st-2 { background: #e3f8f3; color: #11866b; } .st-4 { background: #fff1e0; color: #b45309; } .st-5 { background: #fde8e8; color: #b42318; }
+
+/* Endpoint card */
+.endpoint { border: 1px solid var(--line); border-radius: 3mm; padding: 0 5mm 2mm; margin: 6mm 0; }
+.ep-head { margin: 0 -5mm 4mm; padding: 4mm 5mm 3.5mm; background: linear-gradient(90deg, #f1f5fd, #fff);
+  border-bottom: 1px solid var(--line); border-radius: 3mm 3mm 0 0; break-after: avoid; }
+.ed-ar .ep-head { background: linear-gradient(270deg, #f1f5fd, #fff); }
+.ep-route { display: flex; align-items: center; gap: 3mm; justify-content: flex-start; }
+.ed-ar .ep-route { justify-content: flex-end; }
+.path { font: 700 10.5pt var(--mono); color: var(--navy); }
+.ep-head h3 { margin: 2mm 0 0; font-size: 12pt; color: var(--ink); }
+.ep-desc { color: #3b4767; }
+
+/* Callouts */
+.callout { display: flex; gap: 3.5mm; padding: 3.5mm 4.5mm; border-radius: 2.5mm; margin: 3mm 0 5mm; break-inside: avoid; }
+.callout .ci { flex: none; width: 6mm; height: 6mm; border-radius: 50%; display: grid; place-items: center;
+  font: 700 9pt 'Space Grotesk'; color: #fff; margin-top: .6mm; }
+.callout.info { background: #eaf3fe; border-inline-start: 1.2mm solid var(--blue); } .callout.info .ci { background: var(--blue); }
+.callout.warn { background: #fff5e6; border-inline-start: 1.2mm solid #e59a1a; } .callout.warn .ci { background: #e59a1a; }
+.callout.tip { background: var(--teal-soft); border-inline-start: 1.2mm solid var(--teal); } .callout.tip .ci { background: #1fb592; }
+
+/* Lists */
+ul, ol { margin: 0 0 4mm; padding-inline-start: 0; list-style: none; }
+ul li, ol li { position: relative; padding-inline-start: 7mm; margin-bottom: 2mm; }
+ul.checks li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; width: 4.6mm; height: 4.6mm;
+  border-radius: 50%; background: var(--teal-soft); color: #11866b; font: 700 7.5pt Manrope; display: grid; place-items: center; margin-top: .6mm; }
+ul.shield li::before { content: "!"; position: absolute; inset-inline-start: 0; top: 0; width: 4.6mm; height: 4.6mm;
+  border-radius: 1.2mm; background: var(--navy); color: var(--teal); font: 700 7.5pt 'Space Grotesk'; display: grid; place-items: center; margin-top: .6mm; }
+ol.steps { counter-reset: s; }
+ol.steps li { counter-increment: s; padding-inline-start: 9mm; }
+ol.steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 6mm; height: 6mm; border-radius: 50%;
+  background: var(--navy); color: #fff; font: 700 8pt 'Space Grotesk'; display: grid; place-items: center; }
+
+/* Flow diagram */
+.flow { display: flex; align-items: stretch; gap: 1.5mm; margin: 2mm 0 5mm; break-inside: avoid; }
+.fstep { flex: 1; background: var(--navy); color: #fff; border-radius: 2.5mm; padding: 3.5mm; }
+.fstep:nth-of-type(2) { background: var(--navy-mid); } .fstep:nth-of-type(3) { background: var(--navy-card); }
+.fstep:last-child { background: var(--teal); color: var(--navy-deep); }
+.fn { display: inline-grid; place-items: center; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: rgba(255,255,255,.18);
+  font: 700 8pt 'Space Grotesk'; margin-bottom: 2mm; }
+.fstep b { display: block; font-size: 9.4pt; margin-bottom: 1mm; }
+.fstep p { margin: 0; font-size: 7.9pt; line-height: 1.45; opacity: .9; }
+.ed-ar .fstep p { font-size: 8.6pt; line-height: 1.7; }
+.farrow { align-self: center; color: var(--teal); font: 700 16pt Manrope; }
+
+/* Concepts grid */
+.concepts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+.concept { border: 1px solid var(--line); border-radius: 2.5mm; padding: 3mm 4mm; break-inside: avoid; border-top: 1mm solid var(--teal); }
+.concept b { color: var(--navy); font-size: 10pt; }
+.concept p { margin: 1mm 0 0; font-size: 8.8pt; color: #3b4767; }
+.ed-ar .concept p { font-size: 9.6pt; }
+
+/* Quick start */
+.qs { border-inline-start: 2px dashed #c9d4ea; padding-inline-start: 6mm; margin: 0 0 3mm 3mm; }
+.ed-ar .qs { margin: 0 3mm 3mm 0; }
+.qs-h { break-after: avoid; font-weight: 700; color: var(--navy); font-size: 10.5pt; margin-bottom: 1mm; display: flex; align-items: center; gap: 3mm; }
+.qs-h span { width: 7mm; height: 7mm; border-radius: 50%; background: var(--teal); color: var(--navy-deep);
+  display: grid; place-items: center; font: 700 9pt 'Space Grotesk'; margin-inline-start: -9.6mm; }
+.note { color: var(--muted); font-size: 9pt; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.keep { break-inside: avoid; }
+</style></head>
+<body>
+<div class="edition ed-en" lang="en" dir="ltr"><section class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-top">
+    <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="24" r="22" fill="#41d3b3"/>
+  <circle cx="24" cy="24" r="11" fill="#0c2b6a"/>
+  <circle cx="28" cy="20" r="4" fill="#ffffff"/>
+</svg><div><div class="brand-name" dir="ltr">Employee <span>Assistant</span></div>
+      <div class="brand-tag" dir="ltr">THIQAH orchestrator console</div></div></div>
+    <div class="cover-lang">English edition</div>
+  </div>
+  <div class="cover-body">
+    <div class="kicker">Developer Documentation</div>
+    <h1>Orchestrator API</h1>
+    <p class="cover-sub">Integration guide for third-party applications</p>
+    <div class="cover-chips" dir="ltr"><span>REST</span><span>JSON</span><span>SSE</span><span>API&nbsp;Key</span></div>
+  </div>
+  <div class="cover-meta"><div><span>Version</span><b>1.0</b></div><div><span>Published</span><b>December 2026</b></div><div><span>Audience</span><b>Software developers & integrators</b></div></div>
+</section>
+<div class="doc" lang="en" dir="ltr">
+<section class="toc"><h2 class="toc-title">Contents</h2><ol><li><span class="tn">1</span><div><b>Introduction</b><small>What the Orchestrator is and how it works</small></div></li><li><span class="tn">2</span><div><b>Getting started</b><small>Prerequisites, API key and your first call</small></div></li><li><span class="tn">3</span><div><b>Authentication & identity</b><small>Required headers, roles and requester email</small></div></li><li><span class="tn">4</span><div><b>Conventions</b><small>Base URL, formats, limits and sessions</small></div></li><li><span class="tn">5</span><div><b>Endpoint reference</b><small>Chat, streaming, session, quota, feedback, identity</small></div></li><li><span class="tn">6</span><div><b>Administration API</b><small>Configuration, agents and API key management</small></div></li><li><span class="tn">7</span><div><b>Errors</b><small>HTTP status codes, error bodies and turn outcomes</small></div></li><li><span class="tn">8</span><div><b>Best practices & security</b><small>Production checklist and code samples</small></div></li></ol></section>
+<h2 class="sec break"><span class="num">1</span>Introduction</h2>
+<p class="lead">The <b>Orchestrator</b> is THIQAH's AI gateway behind the <b>Employee Assistant</b>. It receives a natural-language request, understands the intent, and routes it to the right specialised agent &mdash; for example a policy knowledge base or the IT-support ticketing system &mdash; then returns a single, consistent answer with sources.</p>
+<h3 class="sub">How a request flows</h3>
+<div class="flow"><div class="fstep"><span class="fn">1</span><b>Your application</b><p>Sends the user message with an API key and the user's email.</p></div><div class="farrow">›</div><div class="fstep"><span class="fn">2</span><b>Orchestrator</b><p>Authenticates, applies quotas, detects intent and selects an agent.</p></div><div class="farrow">›</div><div class="fstep"><span class="fn">3</span><b>Specialised agents</b><p>Knowledge, IT support and other configured back-end services.</p></div><div class="farrow">›</div><div class="fstep"><span class="fn">4</span><b>Response</b><p>One answer with outcome, sources, citations and session context.</p></div></div>
+<h3 class="sub">What you can build</h3>
+<ul class="checks"><li>Embed the Employee Assistant inside portals, intranets, mobile apps or chat channels.</li><li>Ask questions about company policies and procedures and receive cited answers.</li><li>Trigger actions such as opening support tickets, with explicit user confirmation.</li><li>Collect user feedback to continuously improve answer quality.</li><li>Automate administration: agents, prompts, quotas and configuration.</li></ul>
+<h3 class="sub">Key concepts</h3>
+<div class="concepts"><div class='concept'><b>API key</b><p>A secret token (<code>orch_live_…</code>) that identifies your integration.</p></div><div class='concept'><b>Requester</b><p>The end user on whose behalf you call, identified by the <code>X-User-Email</code> header.</p></div><div class='concept'><b>Turn</b><p>One request/response exchange, identified by <code>turn_id</code>.</p></div><div class='concept'><b>Session</b><p>A conversation thread that keeps context across turns, identified by <code>session_id</code>.</p></div><div class='concept'><b>Agent</b><p>A back-end service the Orchestrator routes to (e.g. <code>knowledge</code>, <code>it_support</code>).</p></div><div class='concept'><b>Quota</b><p>The daily number of chat requests allowed per requester.</p></div></div>
+<h2 class="sec break"><span class="num">2</span>Getting started</h2>
+<h3 class="sub">Prerequisites</h3>
+<ul class="checks"><li>The base URL of your Orchestrator deployment (provided by the platform administrator).</li><li>An API key issued for your application.</li><li>The email address of the end user you are calling on behalf of.</li></ul>
+<h3 class="sub">Obtaining an API key</h3>
+<ol class="steps"><li>An administrator signs in to the Orchestrator console.</li><li>Opens the <b>API</b> tab and selects <b>Generate key</b>.</li><li>Enters an integration name (e.g. <i>HR Portal</i>) and the roles to grant.</li><li>Copies the token immediately &mdash; it is displayed only once.</li></ol>
+<div class="callout warn"><span class="ci">!</span><div>Treat the API key like a password. Store it in a secrets vault or server-side configuration &mdash; never in browser code, mobile binaries or source control.</div></div>
+<h3 class="sub">Your first call in three steps</h3>
+<div class="qs"><div class="qs-h"><span>1</span>Set your environment variables</div><div class="code" dir="ltr"><div class="code-title"><span>Shell</span><em>bash</em></div><pre>export BASE_URL="https://orchestrator.your-company.com"
+export API_KEY="orch_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+export USER_EMAIL="alice@your-company.com"</pre></div></div>
+<div class="qs"><div class="qs-h"><span>2</span>Verify your credentials</div><div class="code" dir="ltr"><div class="code-title"><span>GET /auth/me</span><em>bash</em></div><pre>curl -s "$BASE_URL/auth/me" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><p class="note">A successful response returns the identity that the Orchestrator will use for this user:</p><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "employee_id": "alice@your-company.com",
+  "display_name": "alice@your-company.com",
+  "roles": [
+    "employee",
+    "assistant_admin"
+  ]
+}</pre></div></div>
+<div class="qs"><div class="qs-h"><span>3</span>Send your first chat message</div><div class="code" dir="ltr"><div class="code-title"><span>POST /v1/chat</span><em>bash</em></div><pre>curl -s -X POST "$BASE_URL/v1/chat?stream=false" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -d '{ "message": "What is the remote work policy?", "locale": "en" }'</pre></div></div>
+<h2 class="sec break"><span class="num">3</span>Authentication & identity</h2>
+<p class="lead">Every request must carry two headers. The API key authenticates <i>your application</i>; the email header identifies <i>the end user</i>. Requests missing either header are rejected.</p>
+<table class="kv"><thead><tr><th>Header</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code dir="ltr">Authorization</code></td><td>Yes</td><td><code>Bearer &lt;api_key&gt;</code> &mdash; the integration key, prefix <code>orch_live_</code>.</td></tr><tr><td><code dir="ltr">X-User-Email</code></td><td>Yes</td><td>Email of the end user. Becomes the requester identity.</td></tr><tr><td><code dir="ltr">Content-Type</code></td><td>For bodies</td><td><code>application/json</code> on POST and PUT requests.</td></tr><tr><td><code dir="ltr">Accept</code></td><td>Optional</td><td><code>text/event-stream</code> when consuming the streaming chat.</td></tr></tbody></table>
+<div class="code" dir="ltr"><div class="code-title"><span>HTTP headers</span><em>http</em></div><pre>Authorization: Bearer orch_live_xxxxxxxxxxxxxxxxxxxxxxxx
+X-User-Email: alice@your-company.com
+Content-Type: application/json</pre></div>
+<h3 class="sub">How the requester email is used</h3>
+<ul class="checks"><li>It becomes the <code>employee_id</code> for the request.</li><li>Sessions, daily quotas and feedback ownership are tracked per email.</li><li>Administrative changes are audited against this email.</li><li>Always send the real email of the signed-in user &mdash; do not share one email for all users.</li></ul>
+<h3 class="sub">Roles</h3>
+<table class="kv"><thead><tr><th>Role</th><th>Grants access to</th></tr></thead><tbody><tr><td><code dir="ltr">employee</code></td><td>Chat, streaming chat, session reset, quota, feedback and <code>/auth/me</code>. Always included.</td></tr><tr><td><code dir="ltr">assistant_admin</code></td><td>Everything above plus all <code>/admin/*</code> endpoints, including API key management.</td></tr></tbody></table>
+<div class="callout info"><span class="ci">i</span><div>Keys created without an explicit role list receive both roles. For end-user integrations, request a key with the <code>employee</code> role only.</div></div>
+<div class="code" dir="ltr"><div class="code-title"><span>400 — X-User-Email missing</span><em>json</em></div><pre>{
+  "error": "Header X-User-Email is required for API key requests."
+}</pre></div>
+<h2 class="sec break"><span class="num">4</span>Conventions</h2>
+<table class="kv conv"><thead><tr><th>Topic</th><th>Convention</th></tr></thead><tbody><tr><td><b>Base URL</b></td><td>Provided per environment, e.g. <code>https://orchestrator.your-company.com</code>. Use HTTPS in production.</td></tr><tr><td><b>Format</b></td><td>JSON request and response bodies, UTF-8 encoded. Field names use <code>snake_case</code>.</td></tr><tr><td><b>Identifiers</b></td><td><code>turn_id</code>, <code>session_id</code> and key ids are UUIDs.</td></tr><tr><td><b>Timestamps</b></td><td>ISO&nbsp;8601 with UTC offset, e.g. <code>2026-12-03T09:41:27+00:00</code>.</td></tr><tr><td><b>Message size</b></td><td>A chat message may contain up to 2,000 characters.</td></tr><tr><td><b>Concurrency</b></td><td>One chat request in flight per user. A parallel request returns <code>429 in_flight</code>.</td></tr><tr><td><b>Timeout</b></td><td>A chat turn may take up to about 210 seconds. Configure client timeouts accordingly.</td></tr><tr><td><b>Quota</b></td><td>Daily per-user limit, reset at midnight <code>Asia/Riyadh</code> time.</td></tr><tr><td><b>Language</b></td><td>Arabic and English are supported. Send <code>locale</code> (<code>ar</code> / <code>en</code>) as a hint.</td></tr></tbody></table>
+<h3 class="sub">Conversation sessions</h3>
+<div class="callout tip"><span class="ci">✓</span><div>Each response returns a <code>session_id</code>. Send it back with the next message to continue the same conversation (follow-up questions, confirmations). Omit it to use the user's current session, or call <code>DELETE /v1/session</code> to start a fresh conversation.</div></div>
+<h2 class="sec break"><span class="num">5</span>Endpoint reference</h2>
+<p class="lead">All endpoints below require the <code>employee</code> role.</p>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/v1/chat?stream=false</span></div>
+  <h3>Send a chat message</h3></div>
+  <p class="ep-desc">Sends the user's message and returns the complete turn as JSON. Add <code>?stream=false</code> to receive a single JSON response.</p>
+  <h4>Request body</h4><table class="fields"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code dir="ltr">message</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req yes">Yes</span></td><td>The user's message. 1 – 2,000 characters.</td></tr><tr><td><code dir="ltr">session_id</code></td><td><span class="type" dir="ltr">uuid | null</span></td><td><span class="req no">No</span></td><td>Continue an existing conversation. Omit or <code>null</code> for the current session.</td></tr><tr><td><code dir="ltr">locale</code></td><td><span class="type" dir="ltr">string | null</span></td><td><span class="req no">No</span></td><td>Preferred reply language: <code>ar</code> or <code>en</code>.</td></tr></tbody></table><div class="code" dir="ltr"><div class="code-title"><span>Request body</span><em>json</em></div><pre>{
+  "message": "What is the remote work policy?",
+  "session_id": null,
+  "locale": "en"
+}</pre></div><h4>Example request</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X POST "$BASE_URL/v1/chat?stream=false" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -d '{ "message": "What is the remote work policy?", "locale": "en" }'</pre></div><h4>Response</h4><div class="code long" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "turn_id": "6f1c2a9e-3b7d-4d0a-9a51-2f7e8c4b1d20",
+  "session_id": "b2e4f0c1-8a3d-4e6f-9b12-7c5d3a1e9f08",
+  "answer": "Employees may work remotely up to two days per week...",
+  "outcome": "answered",
+  "remaining_quota": 49,
+  "sources": [
+    "knowledge"
+  ],
+  "confirmation": null,
+  "hops": 1,
+  "answer_source": "agent",
+  "latency_ms": 1840,
+  "tool_calls": [
+    {
+      "seq": 1,
+      "agent": "knowledge",
+      "request": "remote work policy",
+      "status": "done",
+      "latency_ms": 1210
+    }
+  ],
+  "citations": [
+    {
+      "document_id": "hr-policy-2026",
+      "file_name": "HR-Policy.pdf",
+      "chunk_index": 12,
+      "snippet": "Remote work is permitted...",
+      "score": 0.87
+    }
+  ]
+}</pre></div><table class="fields"><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code dir="ltr">turn_id</code></td><td>Unique id of this turn. Use it for feedback.</td></tr><tr><td><code dir="ltr">session_id</code></td><td>Conversation id. Send it with the next message.</td></tr><tr><td><code dir="ltr">answer</code></td><td>The assistant's reply text (Markdown allowed).</td></tr><tr><td><code dir="ltr">outcome</code></td><td>Result of the turn &mdash; see <i>Turn outcomes</i> in section 7.</td></tr><tr><td><code dir="ltr">remaining_quota</code></td><td>Chat requests left today for this user.</td></tr><tr><td><code dir="ltr">confirmation</code></td><td>Present when an action needs user approval; otherwise <code>null</code>.</td></tr><tr><td><code dir="ltr">sources / citations</code></td><td>Agents used and document passages supporting the answer.</td></tr><tr><td><code dir="ltr">tool_calls, hops, latency_ms</code></td><td>Diagnostics: agent calls made and processing time.</td></tr></tbody></table><h4>Status codes</h4><table class="status"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="st st-2">200</span></td><td>Turn completed. Inspect <code>outcome</code>.</td></tr><tr><td><span class="st st-4">400</span></td><td><code>invalid_request</code> &mdash; message missing or invalid.</td></tr><tr><td><span class="st st-4">401</span></td><td>Missing, invalid or revoked API key.</td></tr><tr><td><span class="st st-4">429</span></td><td><code>quota_exceeded</code> or <code>in_flight</code>.</td></tr></tbody></table>
+</section>
+<div class="keep"><h3 class="sub">Confirming actions</h3><p>When an agent wants to perform an action (for example, open a ticket), the turn returns <code>outcome: "needs_confirmation"</code> with a draft summary. Show it to the user. To approve, send a follow-up message such as <code>yes</code>, <code>confirm</code>, <code>نعم</code> or <code>موافق</code> in the same session within 10 minutes. Any other message cancels the pending action.</p><div class="code" dir="ltr"><div class="code-title"><span>200 OK — needs_confirmation (excerpt)</span><em>json</em></div><pre>{
+  "outcome": "needs_confirmation",
+  "answer": "I will open an IT ticket: 'Laptop not charging'. Confirm?",
+  "confirmation": {
+    "action_id": "a41d9c3e-0f5b-4b8e-8d2c-91e7f6a0b354",
+    "agent": "it_support",
+    "draft_summary": "Open IT ticket: Laptop not charging"
+  }
+}</pre></div></div>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/v1/chat</span></div>
+  <h3>Stream a chat message (SSE)</h3></div>
+  <p class="ep-desc">Same request body as above, but the response is a <code>text/event-stream</code>. Display tokens as they arrive for a responsive user experience.</p>
+  <div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -N -X POST "$BASE_URL/v1/chat" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -d '{ "message": "Open an IT support ticket" }'</pre></div><table class="kv"><thead><tr><th>Event</th><th>Payload</th><th>Description</th></tr></thead><tbody><tr><td><code dir="ltr">status</code></td><td><span dir="ltr">text, agent</span></td><td>Progress update, e.g. which agent is being contacted.</td></tr><tr><td><code dir="ltr">token</code></td><td><span dir="ltr">text</span></td><td>A chunk of the answer. Append chunks in order.</td></tr><tr><td><code dir="ltr">confirmation</code></td><td><span dir="ltr">action_id, agent, draft_summary</span></td><td>An action awaits user approval.</td></tr><tr><td><code dir="ltr">done</code></td><td>Same fields as the JSON response</td><td>Final event. Contains the complete answer and metadata.</td></tr><tr><td><code dir="ltr">error</code></td><td><span dir="ltr">code, message</span></td><td>The turn failed. The stream ends after this event.</td></tr></tbody></table><h4>Example stream</h4><div class="code" dir="ltr"><div class="code-title"><span>text/event-stream</span><em>sse</em></div><pre>event: status
+data: {"text":"Contacting it_support...","agent":"it_support"}
+
+event: token
+data: {"text":"I will open "}
+
+event: token
+data: {"text":"an IT ticket for you."}
+
+event: done
+data: {"turn_id":"6f1c...","session_id":"b2e4...","remaining_quota":48,
+       "outcome":"needs_confirmation","hops":1,"answer_source":"agent",
+       "latency_ms":2310,"answer":"I will open an IT ticket for you.",
+       "sources":["it_support"],"tool_calls":[...],"citations":[]}</pre></div>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-delete">DELETE</span><span class="path">/v1/session</span></div>
+  <h3>Reset the conversation</h3></div>
+  <p class="ep-desc">Clears the user's current session and cancels any pending confirmation. The next message starts a new conversation.</p>
+  <h4>Example request</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X DELETE "$BASE_URL/v1/session" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><h4>Status codes</h4><table class="status"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="st st-2">204</span></td><td>Session cleared. No body.</td></tr><tr><td><span class="st st-4">401</span></td><td>Unauthorized.</td></tr></tbody></table>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-get">GET</span><span class="path">/v1/quota</span></div>
+  <h3>Get remaining quota</h3></div>
+  <p class="ep-desc">Returns today's chat usage for the user. <code>exempt: true</code> means the user has no limit.</p>
+  <h4>Example request</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s "$BASE_URL/v1/quota" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><h4>Response</h4><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "limit": 50,
+  "used": 1,
+  "remaining": 49,
+  "exempt": false,
+  "resets_at_timezone": "Asia/Riyadh",
+  "date": "2026-12-03"
+}</pre></div><h4>Status codes</h4><table class="status"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="st st-2">200</span></td><td>Quota returned.</td></tr><tr><td><span class="st st-4">401</span></td><td>Unauthorized.</td></tr></tbody></table>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/v1/feedback</span></div>
+  <h3>Submit feedback</h3></div>
+  <p class="ep-desc">Rates an answer or provides a correction. The turn must belong to the same user (same email).</p>
+  <h4>Request body</h4><table class="fields"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code dir="ltr">turn_id</code></td><td><span class="type" dir="ltr">uuid</span></td><td><span class="req yes">Yes</span></td><td>The <code>turn_id</code> from the chat response.</td></tr><tr><td><code dir="ltr">rating</code></td><td><span class="type" dir="ltr">1 | -1 | null</span></td><td><span class="req no">No</span></td><td><code>1</code> = helpful, <code>-1</code> = not helpful.</td></tr><tr><td><code dir="ltr">comment</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">No</span></td><td>Free-text comment.</td></tr><tr><td><code dir="ltr">corrected_answer</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">No</span></td><td>The answer the user expected.</td></tr><tr><td><code dir="ltr">agent_name</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">No</span></td><td>Agent that produced the answer (from <code>sources</code>).</td></tr><tr><td><code dir="ltr">answer_source</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">No</span></td><td>Value of <code>answer_source</code> from the chat response.</td></tr></tbody></table><div class="code" dir="ltr"><div class="code-title"><span>Request body</span><em>json</em></div><pre>{
+  "turn_id": "6f1c2a9e-3b7d-4d0a-9a51-2f7e8c4b1d20",
+  "rating": 1,
+  "comment": "Helpful and accurate",
+  "corrected_answer": null,
+  "agent_name": "knowledge",
+  "answer_source": "agent"
+}</pre></div><h4>Response</h4><div class="code" dir="ltr"><div class="code-title"><span>201 Created</span><em>json</em></div><pre>{
+  "id": "0d7f3b2a-5c1e-4a9b-8f6d-2e4c1b7a9d35",
+  "turn_id": "6f1c2a9e-3b7d-4d0a-9a51-2f7e8c4b1d20",
+  "rating": 1,
+  "created_at": "2026-12-03T09:41:27.512+00:00",
+  "agent_name": "knowledge",
+  "forwarded_to_agent": false
+}</pre></div><h4>Status codes</h4><table class="status"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="st st-2">201</span></td><td>Feedback stored.</td></tr><tr><td><span class="st st-4">400</span></td><td><code>invalid_request</code> &mdash; missing <code>turn_id</code> or invalid rating.</td></tr><tr><td><span class="st st-4">404</span></td><td><code>turn_not_found</code> &mdash; the turn does not belong to this user.</td></tr></tbody></table>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-get">GET</span><span class="path">/auth/me</span></div>
+  <h3>Get requester identity</h3></div>
+  <p class="ep-desc">Returns the identity and roles resolved from the API key and <code>X-User-Email</code>. Ideal as a health/credentials check.</p>
+  <h4>Example request</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s "$BASE_URL/auth/me" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><h4>Response</h4><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "employee_id": "alice@your-company.com",
+  "display_name": "alice@your-company.com",
+  "roles": [
+    "employee",
+    "assistant_admin"
+  ]
+}</pre></div><h4>Status codes</h4><table class="status"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="st st-2">200</span></td><td>Identity returned.</td></tr><tr><td><span class="st st-4">400</span></td><td><code>X-User-Email</code> missing.</td></tr><tr><td><span class="st st-4">401</span></td><td>Unauthorized.</td></tr></tbody></table>
+</section>
+<h2 class="sec break"><span class="num">6</span>Administration API</h2>
+<p class="lead">These endpoints require the <code>assistant_admin</code> role. They mirror the Orchestrator console and are intended for platform automation, not end-user applications. <code>PUT</code> bodies use the same JSON shape returned by the matching <code>GET</code>.</p>
+<table class="admin"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/config</code></td><td>Effective configuration (secrets redacted).</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/reload</code></td><td>Reload configuration from disk.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/orchestrator</code></td><td>Read orchestrator settings.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/orchestrator</code></td><td>Update orchestrator settings.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/models/available</code></td><td>List available language models.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/quotas</code></td><td>Read quota rules.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/quotas</code></td><td>Update quota rules.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/prompt</code></td><td>Read the system prompt.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/prompt</code></td><td>Update the system prompt.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/agents</code></td><td>List all agents.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/agents</code></td><td>Replace all agents.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/agents/{name}</code></td><td>Read one agent.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/agents/{name}</code></td><td>Create or update one agent.</td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code dir="ltr">/admin/agents/{name}</code></td><td>Delete one agent.</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/agents/{name}/test</code></td><td>Test connectivity to an agent.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/config/versions</code></td><td>List saved configuration versions.</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/config/rollback/{version}</code></td><td>Roll back to a configuration version.</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/routing-eval</code></td><td>Run the routing evaluation suite.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/api-keys</code></td><td>List API keys (secrets are never returned).</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/api-keys</code></td><td>Create an API key.</td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code dir="ltr">/admin/api-keys/{id}</code></td><td>Revoke an API key.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/api-docs</code></td><td>Machine-readable catalog with ready-to-use curl commands.</td></tr></tbody></table>
+<h3 class="sub">API key management</h3>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/admin/api-keys</span></div>
+  <h3>Create a key</h3></div>
+  <p class="ep-desc">The full <code>token</code> is returned only in this response. Only its SHA-256 hash is stored.</p>
+  <h4>Request body</h4><table class="fields"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code dir="ltr">name</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req yes">Yes</span></td><td>Descriptive integration name.</td></tr><tr><td><code dir="ltr">roles</code></td><td><span class="type" dir="ltr">string[]</span></td><td><span class="req no">No</span></td><td>Roles to grant. Default: <code>employee</code> + <code>assistant_admin</code>.</td></tr></tbody></table><h4>Example request</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X POST "$BASE_URL/admin/api-keys" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "HR Portal", "roles": ["employee"] }'</pre></div><h4>Response</h4><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "id": "3c9a7e15-2b4d-4f8a-9e61-0d5b8c2f7a49",
+  "name": "HR Portal",
+  "key_prefix": "orch_live_7Kq2",
+  "roles": [
+    "employee"
+  ],
+  "token": "orch_live_7Kq2...(full secret, shown once)",
+  "note": "Store this token now. It will not be shown again.",
+  "required_headers": {
+    "authorization": "Bearer &lt;token&gt;",
+    "user_email": "X-User-Email"
+  }
+}</pre></div>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-delete">DELETE</span><span class="path">/admin/api-keys/{id}</span></div>
+  <h3>Revoke a key</h3></div>
+  <p class="ep-desc">Revocation takes effect immediately; subsequent requests with that key receive <code>401</code>.</p>
+  <div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X DELETE "$BASE_URL/admin/api-keys/{id}" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div>
+</section>
+<h2 class="sec break"><span class="num">7</span>Errors</h2>
+<p class="lead">Errors use standard HTTP status codes with a JSON body describing the problem.</p>
+<table class="errors"><thead><tr><th>Status</th><th>Code / body</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td><span class="st st-4">400</span></td><td><code dir="ltr">invalid_request</code></td><td>Missing or invalid field.</td><td>Fix the request; do not retry unchanged.</td></tr><tr><td><span class="st st-4">400</span></td><td><code dir="ltr">X-User-Email required</code></td><td>Email header missing.</td><td>Send the end user's email.</td></tr><tr><td><span class="st st-4">401</span></td><td>(empty)</td><td>API key missing, invalid or revoked.</td><td>Check the key; request a new one if revoked.</td></tr><tr><td><span class="st st-4">403</span></td><td>(empty)</td><td>Key lacks the required role.</td><td>Use a key with <code>assistant_admin</code>.</td></tr><tr><td><span class="st st-4">404</span></td><td><code dir="ltr">turn_not_found</code></td><td>Turn not owned by this user.</td><td>Use the same email that created the turn.</td></tr><tr><td><span class="st st-4">429</span></td><td><code dir="ltr">quota_exceeded</code></td><td>Daily limit reached.</td><td>Inform the user; retry after reset.</td></tr><tr><td><span class="st st-4">429</span></td><td><code dir="ltr">in_flight</code></td><td>Another request is running for this user.</td><td>Wait for it to finish, then retry.</td></tr><tr><td><span class="st st-5">5xx</span></td><td>(varies)</td><td>Server or agent failure.</td><td>Retry with exponential back-off.</td></tr></tbody></table>
+<h3 class="sub">Error body examples</h3>
+<div class="two"><div class="code" dir="ltr"><div class="code-title"><span>400 Bad Request</span><em>json</em></div><pre>{
+  "code": "invalid_request",
+  "message": "message is required."
+}</pre></div><div class="code" dir="ltr"><div class="code-title"><span>429 Too Many Requests</span><em>json</em></div><pre>{
+  "code": "quota_exceeded",
+  "message": "Daily limit reached.",
+  "remaining_quota": 0
+}</pre></div></div>
+<div class="keep"><h3 class="sub">Turn outcomes</h3><p>A <code>200</code> response always includes an <code>outcome</code> field:</p><table class="kv"><thead><tr><th>Outcome</th><th>Meaning</th><th>Recommended handling</th></tr></thead><tbody><tr><td><code dir="ltr">answered</code></td><td>The question was answered.</td><td>Display <code>answer</code> and citations.</td></tr><tr><td><code dir="ltr">needs_confirmation</code></td><td>An action awaits approval.</td><td>Show the summary and ask the user to confirm.</td></tr><tr><td><code dir="ltr">needs_info</code></td><td>More details are required.</td><td>Display the question; send the user's reply.</td></tr><tr><td><code dir="ltr">out_of_scope</code></td><td>Request is outside the assistant's scope.</td><td>Display the polite reply as-is.</td></tr><tr><td><code dir="ltr">hop_limit</code></td><td>Too many agent steps were needed.</td><td>Ask the user to rephrase or split the request.</td></tr><tr><td><code dir="ltr">error</code></td><td>An agent failed.</td><td>Display the message; allow the user to retry.</td></tr></tbody></table></div>
+<h2 class="sec break"><span class="num">8</span>Best practices & security</h2>
+<h3 class="sub">Security checklist</h3>
+<ul class="shield"><li>Call the API from your <b>server</b> only. Never expose the API key to browsers or mobile apps.</li><li>Send the email of the <b>authenticated</b> user from your own identity system; never trust a user-typed email.</li><li>Use HTTPS for every request and keep keys in a secrets vault.</li><li>Issue one key per integration with the minimum roles needed, and revoke keys that are no longer used.</li><li>Rotate keys periodically: create the new key, deploy it, then revoke the old one.</li></ul>
+<h3 class="sub">Reliability</h3>
+<ul class="checks"><li>Persist <code>session_id</code> per user to keep conversation context.</li><li>Prevent double submission in your UI &mdash; only one request per user can run at a time.</li><li>Use streaming (SSE) for chat interfaces; use <code>stream=false</code> for back-end integrations.</li><li>Retry <code>5xx</code> responses with exponential back-off; do not retry <code>4xx</code> unchanged.</li><li>Log <code>turn_id</code> with your own request id for end-to-end troubleshooting.</li></ul>
+<div class="keep"><div class="code" dir="ltr"><div class="code-title"><span>JavaScript (Node.js 18+)</span><em>js</em></div><pre>const res = await fetch(`${BASE_URL}/v1/chat?stream=false`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${API_KEY}`,
+    "X-User-Email": userEmail,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ message, session_id: sessionId ?? null, locale: "ar" }),
+});
+if (res.status === 429) { /* quota_exceeded or in_flight: back off */ }
+if (!res.ok) throw new Error(`Orchestrator error ${res.status}`);
+const turn = await res.json();
+sessionId = turn.session_id;   // reuse to keep the conversation context</pre></div></div>
+<div class="keep"><div class="code" dir="ltr"><div class="code-title"><span>C# (.NET)</span><em>c#</em></div><pre>var http = new HttpClient { BaseAddress = new Uri(baseUrl) };
+http.DefaultRequestHeaders.Authorization = new("Bearer", apiKey);
+
+using var req = new HttpRequestMessage(HttpMethod.Post, "/v1/chat?stream=false")
+{
+    Content = JsonContent.Create(new { message = "My leave balance?", locale = "en" })
+};
+req.Headers.Add("X-User-Email", userEmail);   // required on every request
+
+var res = await http.SendAsync(req);
+res.EnsureSuccessStatusCode();
+var turn = await res.Content.ReadFromJsonAsync&lt;JsonElement&gt;();</pre></div></div>
+<div class="keep"><div class="callout info"><span class="ci">i</span><div><b>Support</b><br>For API keys, base URLs or access issues, contact the Orchestrator platform administrator. When reporting a problem, include the <code>turn_id</code>, the time of the request and the HTTP status received.</div></div></div>
+</div></div>
+<div class="edition ed-ar" lang="ar" dir="rtl"><section class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-top">
+    <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="24" r="22" fill="#41d3b3"/>
+  <circle cx="24" cy="24" r="11" fill="#0c2b6a"/>
+  <circle cx="28" cy="20" r="4" fill="#ffffff"/>
+</svg><div><div class="brand-name" dir="ltr">Employee <span>Assistant</span></div>
+      <div class="brand-tag" dir="ltr">THIQAH orchestrator console</div></div></div>
+    <div class="cover-lang">النسخة العربية</div>
+  </div>
+  <div class="cover-body">
+    <div class="kicker">وثائق المطورين</div>
+    <h1>واجهة برمجة تطبيقات المنسّق</h1>
+    <p class="cover-sub">دليل التكامل للتطبيقات الخارجية</p>
+    <div class="cover-chips" dir="ltr"><span>REST</span><span>JSON</span><span>SSE</span><span>API&nbsp;Key</span></div>
+  </div>
+  <div class="cover-meta"><div><span>الإصدار</span><b>1.0</b></div><div><span>تاريخ النشر</span><b>ديسمبر 2026</b></div><div><span>الفئة المستهدفة</span><b>المطورون ومسؤولو التكامل</b></div></div>
+</section>
+<div class="doc" lang="ar" dir="rtl">
+<section class="toc"><h2 class="toc-title">المحتويات</h2><ol><li><span class="tn">1</span><div><b>مقدمة</b><small>ما هو المنسّق وكيف يعمل</small></div></li><li><span class="tn">2</span><div><b>البدء السريع</b><small>المتطلبات، مفتاح الواجهة، وأول طلب</small></div></li><li><span class="tn">3</span><div><b>المصادقة والهوية</b><small>الترويسات المطلوبة، الأدوار، وبريد مقدّم الطلب</small></div></li><li><span class="tn">4</span><div><b>الأعراف العامة</b><small>العنوان الأساسي، الصيغ، الحدود، والجلسات</small></div></li><li><span class="tn">5</span><div><b>مرجع نقاط الوصول</b><small>المحادثة، البث، الجلسة، الحصة، التقييم، الهوية</small></div></li><li><span class="tn">6</span><div><b>واجهة الإدارة</b><small>الإعدادات، الوكلاء، وإدارة مفاتيح الواجهة</small></div></li><li><span class="tn">7</span><div><b>الأخطاء</b><small>رموز حالة HTTP، أجسام الأخطاء، ونتائج الأدوار</small></div></li><li><span class="tn">8</span><div><b>أفضل الممارسات والأمان</b><small>قائمة التحقق للإنتاج وأمثلة برمجية</small></div></li></ol></section>
+<h2 class="sec break"><span class="num">1</span>مقدمة</h2>
+<p class="lead"><b>المنسّق (Orchestrator)</b> هو بوابة الذكاء الاصطناعي من ثقة التي يعمل من خلالها <b>المساعد الوظيفي (Employee Assistant)</b>. يستقبل الطلب بلغة طبيعية، ويفهم المقصود منه، ثم يوجّهه إلى الوكيل المتخصص المناسب &mdash; مثل قاعدة معرفة السياسات أو نظام تذاكر الدعم الفني &mdash; ويعيد إجابة واحدة موحّدة مع مصادرها.</p>
+<h3 class="sub">مسار الطلب</h3>
+<div class="flow"><div class="fstep"><span class="fn">1</span><b>تطبيقك</b><p>يرسل رسالة المستخدم مع مفتاح الواجهة وبريد المستخدم.</p></div><div class="farrow">‹</div><div class="fstep"><span class="fn">2</span><b>المنسّق</b><p>يتحقق من الهوية، ويطبّق الحصص، ويحدد المقصد، ويختار الوكيل.</p></div><div class="farrow">‹</div><div class="fstep"><span class="fn">3</span><b>الوكلاء المتخصصون</b><p>قاعدة المعرفة، والدعم الفني، وأي خدمات أخرى مُعدّة.</p></div><div class="farrow">‹</div><div class="fstep"><span class="fn">4</span><b>الاستجابة</b><p>إجابة واحدة مع النتيجة والمصادر والاستشهادات وسياق الجلسة.</p></div></div>
+<h3 class="sub">ما الذي يمكنك بناؤه</h3>
+<ul class="checks"><li>دمج المساعد الوظيفي داخل البوابات والشبكات الداخلية وتطبيقات الجوال وقنوات المحادثة.</li><li>طرح الأسئلة عن سياسات الشركة وإجراءاتها والحصول على إجابات موثّقة بالمصادر.</li><li>تنفيذ إجراءات مثل فتح تذاكر الدعم الفني، مع تأكيد صريح من المستخدم.</li><li>جمع تقييمات المستخدمين لتحسين جودة الإجابات باستمرار.</li><li>أتمتة مهام الإدارة: الوكلاء، والتعليمات، والحصص، والإعدادات.</li></ul>
+<h3 class="sub">المفاهيم الأساسية</h3>
+<div class="concepts"><div class='concept'><b>مفتاح الواجهة</b><p>رمز سري (<code>orch_live_…</code>) يعرّف بتطبيقك المتكامل.</p></div><div class='concept'><b>مقدّم الطلب</b><p>المستخدم النهائي الذي تتصل نيابةً عنه، ويُعرَّف بالترويسة <code>X-User-Email</code>.</p></div><div class='concept'><b>الدور (Turn)</b><p>تبادل واحد من طلب واستجابة، ويُعرَّف بالمعرّف <code>turn_id</code>.</p></div><div class='concept'><b>الجلسة</b><p>سلسلة محادثة تحفظ السياق بين الأدوار، وتُعرَّف بالمعرّف <code>session_id</code>.</p></div><div class='concept'><b>الوكيل</b><p>خدمة خلفية يوجّه إليها المنسّق الطلب، مثل <code>knowledge</code> و<code>it_support</code>.</p></div><div class='concept'><b>الحصة</b><p>العدد اليومي المسموح به من طلبات المحادثة لكل مستخدم.</p></div></div>
+<h2 class="sec break"><span class="num">2</span>البدء السريع</h2>
+<h3 class="sub">المتطلبات</h3>
+<ul class="checks"><li>العنوان الأساسي لبيئة المنسّق (يزوّدك به مسؤول المنصة).</li><li>مفتاح واجهة صادر لتطبيقك.</li><li>البريد الإلكتروني للمستخدم النهائي الذي تتصل نيابةً عنه.</li></ul>
+<h3 class="sub">الحصول على مفتاح الواجهة</h3>
+<ol class="steps"><li>يسجّل مسؤول النظام الدخول إلى لوحة تحكم المنسّق.</li><li>يفتح تبويب <b>API</b> ويختار <b>Generate key</b>.</li><li>يُدخل اسم التكامل (مثل <i>بوابة الموارد البشرية</i>) والأدوار المطلوب منحها.</li><li>ينسخ المفتاح فورًا &mdash; إذ لا يُعرض إلا مرة واحدة فقط.</li></ol>
+<div class="callout warn"><span class="ci">!</span><div>تعامل مع مفتاح الواجهة كما تتعامل مع كلمة المرور. احفظه في خزنة أسرار أو في إعدادات الخادم، ولا تضعه أبدًا في شيفرة المتصفح أو تطبيقات الجوال أو مستودع الشيفرة المصدرية.</div></div>
+<h3 class="sub">أول طلب في ثلاث خطوات</h3>
+<div class="qs"><div class="qs-h"><span>1</span>اضبط متغيرات البيئة</div><div class="code" dir="ltr"><div class="code-title"><span>Shell</span><em>bash</em></div><pre>export BASE_URL="https://orchestrator.your-company.com"
+export API_KEY="orch_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+export USER_EMAIL="alice@your-company.com"</pre></div></div>
+<div class="qs"><div class="qs-h"><span>2</span>تحقق من بيانات الاعتماد</div><div class="code" dir="ltr"><div class="code-title"><span>GET /auth/me</span><em>bash</em></div><pre>curl -s "$BASE_URL/auth/me" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><p class="note">تُعيد الاستجابة الناجحة الهوية التي سيستخدمها المنسّق لهذا المستخدم:</p><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "employee_id": "alice@your-company.com",
+  "display_name": "alice@your-company.com",
+  "roles": [
+    "employee",
+    "assistant_admin"
+  ]
+}</pre></div></div>
+<div class="qs"><div class="qs-h"><span>3</span>أرسل أول رسالة محادثة</div><div class="code" dir="ltr"><div class="code-title"><span>POST /v1/chat</span><em>bash</em></div><pre>curl -s -X POST "$BASE_URL/v1/chat?stream=false" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -d '{ "message": "What is the remote work policy?", "locale": "en" }'</pre></div></div>
+<h2 class="sec break"><span class="num">3</span>المصادقة والهوية</h2>
+<p class="lead">يجب أن يتضمن كل طلب ترويستين: مفتاح الواجهة يوثّق <i>تطبيقك</i>، وترويسة البريد تعرّف <i>المستخدم النهائي</i>. يُرفض أي طلب ينقصه أيٌّ منهما.</p>
+<table class="kv"><thead><tr><th>الترويسة</th><th>إلزامية</th><th>الوصف</th></tr></thead><tbody><tr><td><code dir="ltr">Authorization</code></td><td>نعم</td><td><code>Bearer &lt;api_key&gt;</code> &mdash; مفتاح التكامل، ويبدأ بالبادئة <code>orch_live_</code>.</td></tr><tr><td><code dir="ltr">X-User-Email</code></td><td>نعم</td><td>بريد المستخدم النهائي، ويصبح هوية مقدّم الطلب.</td></tr><tr><td><code dir="ltr">Content-Type</code></td><td>مع الأجسام</td><td><code>application/json</code> في طلبات POST وPUT.</td></tr><tr><td><code dir="ltr">Accept</code></td><td>اختيارية</td><td><code>text/event-stream</code> عند استخدام المحادثة بالبث.</td></tr></tbody></table>
+<div class="code" dir="ltr"><div class="code-title"><span>HTTP headers</span><em>http</em></div><pre>Authorization: Bearer orch_live_xxxxxxxxxxxxxxxxxxxxxxxx
+X-User-Email: alice@your-company.com
+Content-Type: application/json</pre></div>
+<h3 class="sub">كيف يُستخدم بريد مقدّم الطلب</h3>
+<ul class="checks"><li>يصبح هو المعرّف <code>employee_id</code> للطلب.</li><li>تُحتسب الجلسات والحصص اليومية وملكية التقييمات لكل بريد على حدة.</li><li>تُسجَّل التغييرات الإدارية في سجل التدقيق باسم هذا البريد.</li><li>أرسل دائمًا البريد الحقيقي للمستخدم المسجّل دخوله، ولا تستخدم بريدًا واحدًا لجميع المستخدمين.</li></ul>
+<h3 class="sub">الأدوار</h3>
+<table class="kv"><thead><tr><th>الدور</th><th>صلاحيات الوصول</th></tr></thead><tbody><tr><td><code dir="ltr">employee</code></td><td>المحادثة، والمحادثة بالبث، وإعادة ضبط الجلسة، والحصة، والتقييم، و<code>/auth/me</code>. يُضاف دائمًا.</td></tr><tr><td><code dir="ltr">assistant_admin</code></td><td>كل ما سبق، إضافةً إلى جميع نقاط <code>/admin/*</code> بما فيها إدارة مفاتيح الواجهة.</td></tr></tbody></table>
+<div class="callout info"><span class="ci">i</span><div>المفاتيح التي تُنشأ دون تحديد أدوار تحصل على الدورين معًا. لتكاملات المستخدمين النهائيين، اطلب مفتاحًا بدور <code>employee</code> فقط.</div></div>
+<div class="code" dir="ltr"><div class="code-title"><span>400 — X-User-Email missing</span><em>json</em></div><pre>{
+  "error": "Header X-User-Email is required for API key requests."
+}</pre></div>
+<h2 class="sec break"><span class="num">4</span>الأعراف العامة</h2>
+<table class="kv conv"><thead><tr><th>الموضوع</th><th>القاعدة</th></tr></thead><tbody><tr><td><b>العنوان الأساسي</b></td><td>يُحدَّد لكل بيئة، مثل <code>https://orchestrator.your-company.com</code>. استخدم HTTPS في بيئة الإنتاج.</td></tr><tr><td><b>الصيغة</b></td><td>أجسام الطلبات والاستجابات بصيغة JSON وترميز UTF-8، وأسماء الحقول بنمط <code>snake_case</code>.</td></tr><tr><td><b>المعرّفات</b></td><td>المعرّفات <code>turn_id</code> و<code>session_id</code> ومعرّفات المفاتيح من نوع UUID.</td></tr><tr><td><b>التواريخ</b></td><td>بصيغة ISO&nbsp;8601 مع فارق التوقيت، مثل <code>2026-12-03T09:41:27+00:00</code>.</td></tr><tr><td><b>طول الرسالة</b></td><td>يمكن أن تحتوي رسالة المحادثة على 2,000 حرف كحد أقصى.</td></tr><tr><td><b>التزامن</b></td><td>طلب محادثة واحد قيد التنفيذ لكل مستخدم، والطلب المتزامن يُعيد <code>429 in_flight</code>.</td></tr><tr><td><b>المهلة</b></td><td>قد يستغرق دور المحادثة حتى 210 ثوانٍ تقريبًا، فاضبط مهلة العميل وفقًا لذلك.</td></tr><tr><td><b>الحصة</b></td><td>حد يومي لكل مستخدم، يُعاد ضبطه عند منتصف الليل بتوقيت <code>Asia/Riyadh</code>.</td></tr><tr><td><b>اللغة</b></td><td>تدعم الواجهة العربية والإنجليزية، ويمكن إرسال <code>locale</code> (<code>ar</code> / <code>en</code>) كتلميح.</td></tr></tbody></table>
+<h3 class="sub">جلسات المحادثة</h3>
+<div class="callout tip"><span class="ci">✓</span><div>تُعيد كل استجابة المعرّف <code>session_id</code>. أرسله مع الرسالة التالية لمتابعة المحادثة نفسها (الأسئلة اللاحقة والتأكيدات). إذا لم ترسله فستُستخدم الجلسة الحالية للمستخدم، ولبدء محادثة جديدة استدعِ <code>DELETE /v1/session</code>.</div></div>
+<h2 class="sec break"><span class="num">5</span>مرجع نقاط الوصول</h2>
+<p class="lead">تتطلب جميع نقاط الوصول التالية دور <code>employee</code>.</p>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/v1/chat?stream=false</span></div>
+  <h3>إرسال رسالة محادثة</h3></div>
+  <p class="ep-desc">يرسل رسالة المستخدم ويُعيد الدور كاملًا بصيغة JSON. أضف <code>?stream=false</code> للحصول على استجابة JSON واحدة.</p>
+  <h4>جسم الطلب</h4><table class="fields"><thead><tr><th>الحقل</th><th>النوع</th><th>إلزامي</th><th>الوصف</th></tr></thead><tbody><tr><td><code dir="ltr">message</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req yes">نعم</span></td><td>رسالة المستخدم، من 1 إلى 2,000 حرف.</td></tr><tr><td><code dir="ltr">session_id</code></td><td><span class="type" dir="ltr">uuid | null</span></td><td><span class="req no">لا</span></td><td>لمتابعة محادثة قائمة. اتركه فارغًا أو <code>null</code> لاستخدام الجلسة الحالية.</td></tr><tr><td><code dir="ltr">locale</code></td><td><span class="type" dir="ltr">string | null</span></td><td><span class="req no">لا</span></td><td>لغة الرد المفضّلة: <code>ar</code> أو <code>en</code>.</td></tr></tbody></table><div class="code" dir="ltr"><div class="code-title"><span>Request body</span><em>json</em></div><pre>{
+  "message": "What is the remote work policy?",
+  "session_id": null,
+  "locale": "en"
+}</pre></div><h4>مثال على الطلب</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X POST "$BASE_URL/v1/chat?stream=false" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -d '{ "message": "What is the remote work policy?", "locale": "en" }'</pre></div><h4>الاستجابة</h4><div class="code long" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "turn_id": "6f1c2a9e-3b7d-4d0a-9a51-2f7e8c4b1d20",
+  "session_id": "b2e4f0c1-8a3d-4e6f-9b12-7c5d3a1e9f08",
+  "answer": "Employees may work remotely up to two days per week...",
+  "outcome": "answered",
+  "remaining_quota": 49,
+  "sources": [
+    "knowledge"
+  ],
+  "confirmation": null,
+  "hops": 1,
+  "answer_source": "agent",
+  "latency_ms": 1840,
+  "tool_calls": [
+    {
+      "seq": 1,
+      "agent": "knowledge",
+      "request": "remote work policy",
+      "status": "done",
+      "latency_ms": 1210
+    }
+  ],
+  "citations": [
+    {
+      "document_id": "hr-policy-2026",
+      "file_name": "HR-Policy.pdf",
+      "chunk_index": 12,
+      "snippet": "Remote work is permitted...",
+      "score": 0.87
+    }
+  ]
+}</pre></div><table class="fields"><thead><tr><th>الحقل</th><th>الوصف</th></tr></thead><tbody><tr><td><code dir="ltr">turn_id</code></td><td>المعرّف الفريد لهذا الدور، ويُستخدم في التقييم.</td></tr><tr><td><code dir="ltr">session_id</code></td><td>معرّف المحادثة، أرسله مع الرسالة التالية.</td></tr><tr><td><code dir="ltr">answer</code></td><td>نص رد المساعد (قد يتضمن تنسيق Markdown).</td></tr><tr><td><code dir="ltr">outcome</code></td><td>نتيجة الدور &mdash; راجع <i>نتائج الأدوار</i> في القسم 7.</td></tr><tr><td><code dir="ltr">remaining_quota</code></td><td>عدد طلبات المحادثة المتبقية اليوم لهذا المستخدم.</td></tr><tr><td><code dir="ltr">confirmation</code></td><td>يظهر عندما يحتاج إجراء ما إلى موافقة المستخدم، وإلا فقيمته <code>null</code>.</td></tr><tr><td><code dir="ltr">sources / citations</code></td><td>الوكلاء المستخدمون ومقاطع المستندات الداعمة للإجابة.</td></tr><tr><td><code dir="ltr">tool_calls, hops, latency_ms</code></td><td>بيانات تشخيصية: استدعاءات الوكلاء وزمن المعالجة.</td></tr></tbody></table><h4>رموز الحالة</h4><table class="status"><thead><tr><th>الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td><span class="st st-2">200</span></td><td>اكتمل الدور، تحقق من قيمة <code>outcome</code>.</td></tr><tr><td><span class="st st-4">400</span></td><td><code>invalid_request</code> &mdash; الرسالة مفقودة أو غير صالحة.</td></tr><tr><td><span class="st st-4">401</span></td><td>مفتاح الواجهة مفقود أو غير صالح أو ملغى.</td></tr><tr><td><span class="st st-4">429</span></td><td><code>quota_exceeded</code> أو <code>in_flight</code>.</td></tr></tbody></table>
+</section>
+<div class="keep"><h3 class="sub">تأكيد الإجراءات</h3><p>عندما يريد أحد الوكلاء تنفيذ إجراء (مثل فتح تذكرة)، يُعيد الدور <code>outcome: "needs_confirmation"</code> مع ملخص مبدئي. اعرضه على المستخدم، وللموافقة أرسل رسالة لاحقة مثل <code>نعم</code> أو <code>موافق</code> أو <code>yes</code> أو <code>confirm</code> في الجلسة نفسها خلال 10 دقائق. وأي رسالة أخرى تُلغي الإجراء المعلّق.</p><div class="code" dir="ltr"><div class="code-title"><span>200 OK — needs_confirmation (excerpt)</span><em>json</em></div><pre>{
+  "outcome": "needs_confirmation",
+  "answer": "I will open an IT ticket: 'Laptop not charging'. Confirm?",
+  "confirmation": {
+    "action_id": "a41d9c3e-0f5b-4b8e-8d2c-91e7f6a0b354",
+    "agent": "it_support",
+    "draft_summary": "Open IT ticket: Laptop not charging"
+  }
+}</pre></div></div>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/v1/chat</span></div>
+  <h3>المحادثة بالبث (SSE)</h3></div>
+  <p class="ep-desc">جسم الطلب نفسه كما سبق، لكن الاستجابة تكون بصيغة <code>text/event-stream</code>. اعرض أجزاء النص فور وصولها لتجربة استخدام أسرع.</p>
+  <div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -N -X POST "$BASE_URL/v1/chat" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -d '{ "message": "Open an IT support ticket" }'</pre></div><table class="kv"><thead><tr><th>الحدث</th><th>المحتوى</th><th>الوصف</th></tr></thead><tbody><tr><td><code dir="ltr">status</code></td><td><span dir="ltr">text, agent</span></td><td>تحديث للتقدّم، مثل اسم الوكيل الجاري الاتصال به.</td></tr><tr><td><code dir="ltr">token</code></td><td><span dir="ltr">text</span></td><td>جزء من الإجابة، تُضاف الأجزاء بالترتيب.</td></tr><tr><td><code dir="ltr">confirmation</code></td><td><span dir="ltr">action_id, agent, draft_summary</span></td><td>إجراء بانتظار موافقة المستخدم.</td></tr><tr><td><code dir="ltr">done</code></td><td>حقول استجابة JSON نفسها</td><td>الحدث الأخير، ويحتوي الإجابة الكاملة وبياناتها.</td></tr><tr><td><code dir="ltr">error</code></td><td><span dir="ltr">code, message</span></td><td>فشل الدور، وينتهي البث بعد هذا الحدث.</td></tr></tbody></table><h4>مثال على البث</h4><div class="code" dir="ltr"><div class="code-title"><span>text/event-stream</span><em>sse</em></div><pre>event: status
+data: {"text":"Contacting it_support...","agent":"it_support"}
+
+event: token
+data: {"text":"I will open "}
+
+event: token
+data: {"text":"an IT ticket for you."}
+
+event: done
+data: {"turn_id":"6f1c...","session_id":"b2e4...","remaining_quota":48,
+       "outcome":"needs_confirmation","hops":1,"answer_source":"agent",
+       "latency_ms":2310,"answer":"I will open an IT ticket for you.",
+       "sources":["it_support"],"tool_calls":[...],"citations":[]}</pre></div>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-delete">DELETE</span><span class="path">/v1/session</span></div>
+  <h3>إعادة ضبط المحادثة</h3></div>
+  <p class="ep-desc">يمسح الجلسة الحالية للمستخدم ويلغي أي تأكيد معلّق، فتبدأ الرسالة التالية محادثة جديدة.</p>
+  <h4>مثال على الطلب</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X DELETE "$BASE_URL/v1/session" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><h4>رموز الحالة</h4><table class="status"><thead><tr><th>الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td><span class="st st-2">204</span></td><td>تم مسح الجلسة، دون جسم استجابة.</td></tr><tr><td><span class="st st-4">401</span></td><td>غير مصرّح.</td></tr></tbody></table>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-get">GET</span><span class="path">/v1/quota</span></div>
+  <h3>الاستعلام عن الحصة المتبقية</h3></div>
+  <p class="ep-desc">يُعيد استهلاك المستخدم لطلبات المحادثة اليوم. القيمة <code>exempt: true</code> تعني أن المستخدم بلا حد.</p>
+  <h4>مثال على الطلب</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s "$BASE_URL/v1/quota" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><h4>الاستجابة</h4><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "limit": 50,
+  "used": 1,
+  "remaining": 49,
+  "exempt": false,
+  "resets_at_timezone": "Asia/Riyadh",
+  "date": "2026-12-03"
+}</pre></div><h4>رموز الحالة</h4><table class="status"><thead><tr><th>الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td><span class="st st-2">200</span></td><td>تم إرجاع الحصة.</td></tr><tr><td><span class="st st-4">401</span></td><td>غير مصرّح.</td></tr></tbody></table>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/v1/feedback</span></div>
+  <h3>إرسال تقييم</h3></div>
+  <p class="ep-desc">لتقييم إجابة أو تقديم تصحيح لها. يجب أن يكون الدور مملوكًا للمستخدم نفسه (البريد نفسه).</p>
+  <h4>جسم الطلب</h4><table class="fields"><thead><tr><th>الحقل</th><th>النوع</th><th>إلزامي</th><th>الوصف</th></tr></thead><tbody><tr><td><code dir="ltr">turn_id</code></td><td><span class="type" dir="ltr">uuid</span></td><td><span class="req yes">نعم</span></td><td>قيمة <code>turn_id</code> من استجابة المحادثة.</td></tr><tr><td><code dir="ltr">rating</code></td><td><span class="type" dir="ltr">1 | -1 | null</span></td><td><span class="req no">لا</span></td><td><code>1</code> = مفيدة، <code>-1</code> = غير مفيدة.</td></tr><tr><td><code dir="ltr">comment</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">لا</span></td><td>تعليق نصي حر.</td></tr><tr><td><code dir="ltr">corrected_answer</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">لا</span></td><td>الإجابة التي كان المستخدم يتوقعها.</td></tr><tr><td><code dir="ltr">agent_name</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">لا</span></td><td>الوكيل الذي أنتج الإجابة (من <code>sources</code>).</td></tr><tr><td><code dir="ltr">answer_source</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req no">لا</span></td><td>قيمة <code>answer_source</code> من استجابة المحادثة.</td></tr></tbody></table><div class="code" dir="ltr"><div class="code-title"><span>Request body</span><em>json</em></div><pre>{
+  "turn_id": "6f1c2a9e-3b7d-4d0a-9a51-2f7e8c4b1d20",
+  "rating": 1,
+  "comment": "Helpful and accurate",
+  "corrected_answer": null,
+  "agent_name": "knowledge",
+  "answer_source": "agent"
+}</pre></div><h4>الاستجابة</h4><div class="code" dir="ltr"><div class="code-title"><span>201 Created</span><em>json</em></div><pre>{
+  "id": "0d7f3b2a-5c1e-4a9b-8f6d-2e4c1b7a9d35",
+  "turn_id": "6f1c2a9e-3b7d-4d0a-9a51-2f7e8c4b1d20",
+  "rating": 1,
+  "created_at": "2026-12-03T09:41:27.512+00:00",
+  "agent_name": "knowledge",
+  "forwarded_to_agent": false
+}</pre></div><h4>رموز الحالة</h4><table class="status"><thead><tr><th>الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td><span class="st st-2">201</span></td><td>تم حفظ التقييم.</td></tr><tr><td><span class="st st-4">400</span></td><td><code>invalid_request</code> &mdash; المعرّف <code>turn_id</code> مفقود أو التقييم غير صالح.</td></tr><tr><td><span class="st st-4">404</span></td><td><code>turn_not_found</code> &mdash; الدور لا يخص هذا المستخدم.</td></tr></tbody></table>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-get">GET</span><span class="path">/auth/me</span></div>
+  <h3>الاستعلام عن هوية مقدّم الطلب</h3></div>
+  <p class="ep-desc">يُعيد الهوية والأدوار المستخلصة من مفتاح الواجهة والترويسة <code>X-User-Email</code>، وهو مناسب لفحص صحة بيانات الاعتماد.</p>
+  <h4>مثال على الطلب</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s "$BASE_URL/auth/me" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div><h4>الاستجابة</h4><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "employee_id": "alice@your-company.com",
+  "display_name": "alice@your-company.com",
+  "roles": [
+    "employee",
+    "assistant_admin"
+  ]
+}</pre></div><h4>رموز الحالة</h4><table class="status"><thead><tr><th>الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td><span class="st st-2">200</span></td><td>تم إرجاع الهوية.</td></tr><tr><td><span class="st st-4">400</span></td><td>الترويسة <code>X-User-Email</code> مفقودة.</td></tr><tr><td><span class="st st-4">401</span></td><td>غير مصرّح.</td></tr></tbody></table>
+</section>
+<h2 class="sec break"><span class="num">6</span>واجهة الإدارة</h2>
+<p class="lead">تتطلب هذه النقاط دور <code>assistant_admin</code>، وهي تماثل وظائف لوحة تحكم المنسّق، ومخصصة لأتمتة المنصة لا لتطبيقات المستخدمين النهائيين. تستخدم أجسام طلبات <code>PUT</code> بنية JSON نفسها التي تُعيدها نقطة <code>GET</code> المقابلة.</p>
+<table class="admin"><thead><tr><th>الطريقة</th><th>المسار</th><th>الغرض</th></tr></thead><tbody><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/config</code></td><td>الإعدادات الفعلية (مع إخفاء الأسرار).</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/reload</code></td><td>إعادة تحميل الإعدادات من القرص.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/orchestrator</code></td><td>قراءة إعدادات المنسّق.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/orchestrator</code></td><td>تحديث إعدادات المنسّق.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/models/available</code></td><td>عرض نماذج اللغة المتاحة.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/quotas</code></td><td>قراءة قواعد الحصص.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/quotas</code></td><td>تحديث قواعد الحصص.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/prompt</code></td><td>قراءة تعليمات النظام.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/prompt</code></td><td>تحديث تعليمات النظام.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/agents</code></td><td>عرض جميع الوكلاء.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/agents</code></td><td>استبدال جميع الوكلاء.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/agents/{name}</code></td><td>قراءة وكيل واحد.</td></tr><tr><td><span class="m m-put">PUT</span></td><td><code dir="ltr">/admin/agents/{name}</code></td><td>إنشاء وكيل أو تحديثه.</td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code dir="ltr">/admin/agents/{name}</code></td><td>حذف وكيل.</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/agents/{name}/test</code></td><td>اختبار الاتصال بوكيل.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/config/versions</code></td><td>عرض نسخ الإعدادات المحفوظة.</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/config/rollback/{version}</code></td><td>الاسترجاع إلى نسخة إعدادات سابقة.</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/routing-eval</code></td><td>تشغيل اختبارات تقييم التوجيه.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/api-keys</code></td><td>عرض مفاتيح الواجهة (دون إظهار الأسرار).</td></tr><tr><td><span class="m m-post">POST</span></td><td><code dir="ltr">/admin/api-keys</code></td><td>إنشاء مفتاح واجهة.</td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code dir="ltr">/admin/api-keys/{id}</code></td><td>إلغاء مفتاح واجهة.</td></tr><tr><td><span class="m m-get">GET</span></td><td><code dir="ltr">/admin/api-docs</code></td><td>فهرس قابل للقراءة آليًا مع أوامر curl جاهزة.</td></tr></tbody></table>
+<h3 class="sub">إدارة مفاتيح الواجهة</h3>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-post">POST</span><span class="path">/admin/api-keys</span></div>
+  <h3>إنشاء مفتاح</h3></div>
+  <p class="ep-desc">لا يُعاد المفتاح الكامل <code>token</code> إلا في هذه الاستجابة، ولا يُخزَّن سوى بصمته SHA-256.</p>
+  <h4>جسم الطلب</h4><table class="fields"><thead><tr><th>الحقل</th><th>النوع</th><th>إلزامي</th><th>الوصف</th></tr></thead><tbody><tr><td><code dir="ltr">name</code></td><td><span class="type" dir="ltr">string</span></td><td><span class="req yes">نعم</span></td><td>اسم وصفي للتكامل.</td></tr><tr><td><code dir="ltr">roles</code></td><td><span class="type" dir="ltr">string[]</span></td><td><span class="req no">لا</span></td><td>الأدوار الممنوحة. الافتراضي: <code>employee</code> و<code>assistant_admin</code>.</td></tr></tbody></table><h4>مثال على الطلب</h4><div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X POST "$BASE_URL/admin/api-keys" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "HR Portal", "roles": ["employee"] }'</pre></div><h4>الاستجابة</h4><div class="code" dir="ltr"><div class="code-title"><span>200 OK</span><em>json</em></div><pre>{
+  "id": "3c9a7e15-2b4d-4f8a-9e61-0d5b8c2f7a49",
+  "name": "HR Portal",
+  "key_prefix": "orch_live_7Kq2",
+  "roles": [
+    "employee"
+  ],
+  "token": "orch_live_7Kq2...(full secret, shown once)",
+  "note": "Store this token now. It will not be shown again.",
+  "required_headers": {
+    "authorization": "Bearer &lt;token&gt;",
+    "user_email": "X-User-Email"
+  }
+}</pre></div>
+</section>
+<section class="endpoint">
+  <div class="ep-head"><div class="ep-route" dir="ltr"><span class="m m-delete">DELETE</span><span class="path">/admin/api-keys/{id}</span></div>
+  <h3>إلغاء مفتاح</h3></div>
+  <p class="ep-desc">يسري الإلغاء فورًا، وتحصل الطلبات اللاحقة بهذا المفتاح على الرمز <code>401</code>.</p>
+  <div class="code" dir="ltr"><div class="code-title"><span>curl</span><em>bash</em></div><pre>curl -s -X DELETE "$BASE_URL/admin/api-keys/{id}" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "X-User-Email: $USER_EMAIL"</pre></div>
+</section>
+<h2 class="sec break"><span class="num">7</span>الأخطاء</h2>
+<p class="lead">تستخدم الأخطاء رموز حالة HTTP القياسية مع جسم JSON يصف المشكلة.</p>
+<table class="errors"><thead><tr><th>الحالة</th><th>الرمز / الجسم</th><th>السبب</th><th>الإجراء المقترح</th></tr></thead><tbody><tr><td><span class="st st-4">400</span></td><td><code dir="ltr">invalid_request</code></td><td>حقل مفقود أو غير صالح.</td><td>صحّح الطلب، ولا تُعد إرساله دون تعديل.</td></tr><tr><td><span class="st st-4">400</span></td><td><code dir="ltr">X-User-Email required</code></td><td>ترويسة البريد مفقودة.</td><td>أرسل بريد المستخدم النهائي.</td></tr><tr><td><span class="st st-4">401</span></td><td>(فارغ)</td><td>المفتاح مفقود أو غير صالح أو ملغى.</td><td>تحقق من المفتاح، واطلب مفتاحًا جديدًا إن أُلغي.</td></tr><tr><td><span class="st st-4">403</span></td><td>(فارغ)</td><td>المفتاح لا يملك الدور المطلوب.</td><td>استخدم مفتاحًا بدور <code>assistant_admin</code>.</td></tr><tr><td><span class="st st-4">404</span></td><td><code dir="ltr">turn_not_found</code></td><td>الدور لا يخص هذا المستخدم.</td><td>استخدم البريد نفسه الذي أنشأ الدور.</td></tr><tr><td><span class="st st-4">429</span></td><td><code dir="ltr">quota_exceeded</code></td><td>بلغ المستخدم الحد اليومي.</td><td>أبلغ المستخدم، وأعد المحاولة بعد إعادة الضبط.</td></tr><tr><td><span class="st st-4">429</span></td><td><code dir="ltr">in_flight</code></td><td>طلب آخر قيد التنفيذ لهذا المستخدم.</td><td>انتظر اكتماله ثم أعد المحاولة.</td></tr><tr><td><span class="st st-5">5xx</span></td><td>(متغيّر)</td><td>خطأ في الخادم أو الوكيل.</td><td>أعد المحاولة مع تباعد زمني متزايد.</td></tr></tbody></table>
+<h3 class="sub">أمثلة على أجسام الأخطاء</h3>
+<div class="two"><div class="code" dir="ltr"><div class="code-title"><span>400 Bad Request</span><em>json</em></div><pre>{
+  "code": "invalid_request",
+  "message": "message is required."
+}</pre></div><div class="code" dir="ltr"><div class="code-title"><span>429 Too Many Requests</span><em>json</em></div><pre>{
+  "code": "quota_exceeded",
+  "message": "Daily limit reached.",
+  "remaining_quota": 0
+}</pre></div></div>
+<div class="keep"><h3 class="sub">نتائج الأدوار</h3><p>تتضمن كل استجابة <code>200</code> الحقل <code>outcome</code>:</p><table class="kv"><thead><tr><th>النتيجة</th><th>المعنى</th><th>المعالجة الموصى بها</th></tr></thead><tbody><tr><td><code dir="ltr">answered</code></td><td>تمت الإجابة عن السؤال.</td><td>اعرض <code>answer</code> والاستشهادات.</td></tr><tr><td><code dir="ltr">needs_confirmation</code></td><td>إجراء بانتظار الموافقة.</td><td>اعرض الملخص واطلب من المستخدم التأكيد.</td></tr><tr><td><code dir="ltr">needs_info</code></td><td>يلزم مزيد من التفاصيل.</td><td>اعرض السؤال وأرسل رد المستخدم.</td></tr><tr><td><code dir="ltr">out_of_scope</code></td><td>الطلب خارج نطاق المساعد.</td><td>اعرض الرد المهذب كما هو.</td></tr><tr><td><code dir="ltr">hop_limit</code></td><td>تطلّب الطلب خطوات كثيرة.</td><td>اطلب من المستخدم إعادة الصياغة أو تقسيم الطلب.</td></tr><tr><td><code dir="ltr">error</code></td><td>فشل أحد الوكلاء.</td><td>اعرض الرسالة واسمح للمستخدم بإعادة المحاولة.</td></tr></tbody></table></div>
+<h2 class="sec break"><span class="num">8</span>أفضل الممارسات والأمان</h2>
+<h3 class="sub">قائمة التحقق الأمنية</h3>
+<ul class="shield"><li>استدعِ الواجهة من <b>الخادم</b> فقط، ولا تكشف مفتاح الواجهة للمتصفحات أو تطبيقات الجوال.</li><li>أرسل بريد المستخدم <b>الموثَّق</b> من نظام الهوية لديك، ولا تعتمد على بريد يكتبه المستخدم.</li><li>استخدم HTTPS في جميع الطلبات، واحفظ المفاتيح في خزنة أسرار.</li><li>أصدر مفتاحًا مستقلًا لكل تكامل بأقل الأدوار اللازمة، وألغِ المفاتيح غير المستخدمة.</li><li>دوّر المفاتيح دوريًا: أنشئ المفتاح الجديد، ثم انشره، ثم ألغِ المفتاح القديم.</li></ul>
+<h3 class="sub">الموثوقية</h3>
+<ul class="checks"><li>احفظ المعرّف <code>session_id</code> لكل مستخدم للحفاظ على سياق المحادثة.</li><li>امنع الإرسال المزدوج في واجهتك، إذ لا يُنفَّذ إلا طلب واحد لكل مستخدم في الوقت نفسه.</li><li>استخدم البث (SSE) في واجهات المحادثة، و<code>stream=false</code> في التكاملات الخلفية.</li><li>أعد محاولة استجابات <code>5xx</code> مع تباعد زمني متزايد، ولا تُعد طلبات <code>4xx</code> دون تعديل.</li><li>سجّل المعرّف <code>turn_id</code> مع معرّف طلبك لتسهيل تتبّع المشكلات من البداية إلى النهاية.</li></ul>
+<div class="keep"><div class="code" dir="ltr"><div class="code-title"><span>JavaScript (Node.js 18+)</span><em>js</em></div><pre>const res = await fetch(`${BASE_URL}/v1/chat?stream=false`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${API_KEY}`,
+    "X-User-Email": userEmail,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ message, session_id: sessionId ?? null, locale: "ar" }),
+});
+if (res.status === 429) { /* quota_exceeded or in_flight: back off */ }
+if (!res.ok) throw new Error(`Orchestrator error ${res.status}`);
+const turn = await res.json();
+sessionId = turn.session_id;   // reuse to keep the conversation context</pre></div></div>
+<div class="keep"><div class="code" dir="ltr"><div class="code-title"><span>C# (.NET)</span><em>c#</em></div><pre>var http = new HttpClient { BaseAddress = new Uri(baseUrl) };
+http.DefaultRequestHeaders.Authorization = new("Bearer", apiKey);
+
+using var req = new HttpRequestMessage(HttpMethod.Post, "/v1/chat?stream=false")
+{
+    Content = JsonContent.Create(new { message = "My leave balance?", locale = "en" })
+};
+req.Headers.Add("X-User-Email", userEmail);   // required on every request
+
+var res = await http.SendAsync(req);
+res.EnsureSuccessStatusCode();
+var turn = await res.Content.ReadFromJsonAsync&lt;JsonElement&gt;();</pre></div></div>
+<div class="keep"><div class="callout info"><span class="ci">i</span><div><b>الدعم</b><br>لطلب مفاتيح الواجهة أو العناوين الأساسية أو حل مشكلات الوصول، تواصل مع مسؤول منصة المنسّق. وعند الإبلاغ عن مشكلة، أرفق المعرّف <code>turn_id</code> ووقت الطلب ورمز حالة HTTP المستلم.</div></div></div>
+</div></div>
+</body></html>

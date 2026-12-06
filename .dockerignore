@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.git/
+**/.vs/
+**/.idea/
+**/TestResults/
+**/*.user
+**/node_modules/
+agent-transcripts/
+.gitignore
+README.md

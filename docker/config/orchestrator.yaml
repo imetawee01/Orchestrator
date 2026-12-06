@@ -1,0 +1,52 @@
+assistant:
+  name: "Employee Assistant"
+  description: >
+    Helps employees with company policies and IT/support tickets.
+  default_language: auto
+  system_prompt_file: prompts/orchestrator_system.md
+  out_of_scope_reply: >
+    I can help with company policies, procedures and support tickets. What do you need?
+
+models:
+  router:
+    base_url: http://mock-llm:8080/v1
+    model: mock
+    temperature: 0
+    max_tokens: 800
+    timeout_s: 60
+
+routing:
+  model: router
+  max_tool_hops: 4
+  parallel_tool_calls: false
+  max_history_turns: 10
+  max_context_tokens: 12000
+  max_tool_output_chars: 4000
+
+confirmation:
+  confirm_words: ["yes", "confirm", "go ahead", "نعم", "أكد", "تمام", "موافق"]
+  pending_action_ttl_minutes: 10
+
+limits:
+  max_message_chars: 2000
+  one_request_in_flight_per_employee: true
+  request_timeout_s: 90
+
+auth:
+  issuer: https://orchestrator.local
+  audience: api://employee-assistant
+  jwks_url: null
+  jwks_file: config/jwks.json
+  employee_id_claim: oid
+  display_name_claim: name
+  roles_claim: roles
+  admin_role: assistant_admin
+
+logging:
+  store_message_text: true
+  mask_patterns: []
+
+resilience:
+  circuit_breaker_failures: 5
+  circuit_breaker_break_seconds: 30
+  circuit_breaker_half_open_probes: 1

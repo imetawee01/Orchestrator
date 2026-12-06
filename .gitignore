@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.swp
+.DS_Store
+TestResults/
+artifacts/
+appsettings.*.local.json
+*.DotSettings.user
+signing-key.pem
+**/config/signing-key.pem
+.venv-docs/
